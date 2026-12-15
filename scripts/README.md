@@ -23,6 +23,8 @@ Synthetic mode works in a temporary directory. It runs real depth inference on a
 
 ## Verification
 
+Run `python scripts/build_all.py --stage glass` after the plate build to refresh the [400% glass comparison](../docs/qa/bong_polish_compare.png). It pairs the key art with the Freestyle pass, a daylight composite over the table and couch, and three solid backdrops. The build checks the glass edge against the nearest fully covered pigment and tests compositing at full, half and quarter resolution. The contact shadow is part of the premultiplied albedo only. Use the water and chamber masks directly to preserve the projected meniscus.
+
 The [geometry report](../assets/processed/plates/geometry_qa.json) records peak depth-gradient residual at opaque ink pixels against a Gaussian neighbourhood (sigma 2 px). A residual of 0.025 or higher fails the build. The contact sheets in [docs/qa](../docs/qa/) show selected edges at 1× and 4×. All partially covered pixels between 5% and 95% opacity are compared against a nearest-opaque-colour composite on each backdrop, with one code value allowed for rounding.
 
 ```sh

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "contract_sha256": "06a11d3ab8622533917643070a8f4cc3da7cd5dc68632fe3f3d1e4c5264067bd",
+  "contract_sha256": "825531f29277015f989c586f6e9e867236913a6b6e05334915a55841555b5160",
   "files": [
     {
       "path": "bong/bong_albedo_pm.png",
-      "sha256": "980600ea9329176a4a8cd1b94c67dce7437d77e75e81aa7412a637d6f26267b2",
-      "bytes": 129632
+      "sha256": "c67ab5d4682295f40328cfec078d269d62627b40bc8b25baa4f98f7ffa56cb9d",
+      "bytes": 457753
     },
     {
       "path": "bong/bong_bubbles_atlas.png",
@@ -14,23 +14,23 @@
     },
     {
       "path": "bong/bong_ink.png",
-      "sha256": "76fd7f13e86e6fd5f65626e0989a882be78cef291faf85db9379b5f7639f45a9",
-      "bytes": 54455
+      "sha256": "20066e6a06cc199456cca246fd1dfbfbd75aec150f8d1cd2397a96e6e76ae758",
+      "bytes": 30188
     },
     {
       "path": "bong/bong_masks.png",
-      "sha256": "3069c11fc543ac35f83c20635aabe8bc677e9d1717ab91bb459f50d3d90c11e1",
-      "bytes": 93384
+      "sha256": "8b988b112b942e03e9f04ff5ce4cb2ca6976bdc4ea378ba1ee23cbfce6b7b3d2",
+      "bytes": 74425
     },
     {
       "path": "bong/bong_meta.json",
-      "sha256": "4bee3f457abea094c729457a43881c3a6dac65fd0035394e414ec8e5f65ec122",
-      "bytes": 416
+      "sha256": "683bd7512dd0eeb1a9829be800e4c0cde2b5d828ae9f4a8cbddeb24780221dbc",
+      "bytes": 855
     },
     {
       "path": "bong/bong_refract_normal.png",
-      "sha256": "c445200a87fe34186ac3552c07ad90d07bd5028c74b7c6d8c5e2e36c9eea36c5",
-      "bytes": 213245
+      "sha256": "65df0c60403e79e4d48f202998578534cb0551861c27bde8f294b7fb3981b123",
+      "bytes": 155535
     },
     {
       "path": "fluid/curl_noise_256.png",

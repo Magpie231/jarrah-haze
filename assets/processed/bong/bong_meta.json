@@ -24,6 +24,27 @@
     1054
   ],
   "ink": "black on white",
+  "camera": {
+    "pitch_deg": 17.0,
+    "lens_mm": 62,
+    "sensor_height_mm": 9.076800346374512,
+    "projection": "perspective",
+    "contour_px_4k": [
+      9,
+      11
+    ],
+    "detail_px_4k": [
+      4,
+      6
+    ]
+  },
+  "channels": [
+    "glass thickness / Fresnel",
+    "water inclusive of meniscus",
+    "chamber excluding water",
+    "bowl aperture"
+  ],
+  "contact_shadow": "included in albedo_pm only, outside glass R=0",
   "bubbles": {
     "cols": 4,
     "rows": 4,

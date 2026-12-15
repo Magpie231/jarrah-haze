@@ -62,7 +62,7 @@ def u8(x):
     return np.rint(np.clip(x, 0, 1) * 255).astype(np.uint8)
 
 
-def premultiply(rgb, alpha):
+def dilate_edges(rgb, alpha):
     """Extend opaque colour across the AA band and >=16 transparent pixels."""
     core = (alpha == 255).astype(np.uint8)
     check(core.any(), "Empty opaque core")
@@ -73,5 +73,10 @@ def premultiply(rgb, alpha):
         fringe = ((dist <= 18) | (alpha > 0)) & (core == 0)
         rgb = rgb.copy()
         rgb[fringe] = rgb[core != 0][labels[fringe] - 1]
+    return rgb
+
+
+def premultiply(rgb, alpha):
+    rgb = dilate_edges(rgb, alpha)
     pm = ((rgb.astype(np.uint16) * alpha[..., None] + 127) // 255).astype(np.uint8)
     return np.dstack([pm, alpha])

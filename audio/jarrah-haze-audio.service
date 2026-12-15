@@ -1,0 +1,14 @@
+[Unit]
+Description=jarrah-haze Audacious-only 16-band FFT daemon (NDJSON on jarrah-haze-audio.sock)
+After=dbus.socket pipewire.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/lib/jarrah-haze/jarrah-haze-audio
+Restart=on-failure
+RestartSec=2
+UMask=0077
+ExecStopPost=/usr/bin/rm -f %t/jarrah-haze-audio.sock
+
+[Install]
+WantedBy=graphical-session.target

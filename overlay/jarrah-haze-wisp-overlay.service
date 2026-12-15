@@ -1,0 +1,13 @@
+[Unit]
+Description=jarrah-haze click-through wisp overlay (layer-shell, DP-1)
+After=jarrah-haze-kwin-relay.service
+Wants=jarrah-haze-kwin-relay.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/lib/jarrah-haze/jarrah-haze-wisp-overlay --output DP-1
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,14 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Id": "jarrah-haze-bridge",
+    "Name": "Jarrah Haze bridge",
+    "Description": "Sends the open windows on DP-1 (normalised rects, drag velocities, titlebar height, fullscreen) to the jarrah-haze relay, which serves them as NDJSON on $XDG_RUNTIME_DIR/jarrah-haze-kwin.sock",
+    "Icon": "preferences-system-windows-script-test",
+    "License": "MIT",
+    "Version": "1.0",
+    "Authors": [{ "Name": "Magpie231/jarrah-haze" }]
+  },
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

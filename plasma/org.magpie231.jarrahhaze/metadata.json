@@ -1,0 +1,14 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "org.magpie231.jarrahhaze",
+    "Name": "Jarrah Haze",
+    "Description": "An inked SW WA bush sesh: a relit hand-inked jarrah clearing under a 24 h 33.5 S sky, a real-time Navier-Stokes smoke solver that flows around open windows, a refracting glass bong and Audacious-driven armrest speakers on the 4K display, and a single-pass bush edge on the side monitors",
+    "Version": "1.0",
+    "Icon": "preferences-desktop-wallpaper",
+    "License": "MIT",
+    "Authors": [{ "Name": "Magpie231/jarrah-haze" }]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-KDE-ParentApp": "org.kde.plasmashell"
+}

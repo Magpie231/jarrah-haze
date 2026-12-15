@@ -1,0 +1,14 @@
+[Unit]
+Description=jarrah-haze KWin window-rect relay (NDJSON on jarrah-haze-kwin.sock)
+After=dbus.socket
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/lib/jarrah-haze/jarrah-haze-kwin-relay
+Restart=on-failure
+RestartSec=2
+UMask=0077
+ExecStopPost=/usr/bin/rm -f %t/jarrah-haze-kwin.sock
+
+[Install]
+WantedBy=graphical-session.target

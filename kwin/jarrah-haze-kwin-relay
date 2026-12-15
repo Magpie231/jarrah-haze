@@ -1,0 +1,158 @@
+#!/usr/bin/python3
+"""jarrah-haze-kwin-relay — the socket half of the KWin 6 window-rect bridge (CONTRACT.md 5.3.2).
+
+  in    D-Bus  org.magpie231.JarrahHaze.KWin  /org/magpie231/JarrahHaze/KWin  method Push(s)
+        one frame of JSON per call from the KWin script kwin/jarrah-haze-bridge (scripts have
+        D-Bus but no sockets)
+  out   $XDG_RUNTIME_DIR/jarrah-haze-kwin.sock   Unix stream socket, newline-delimited JSON,
+        utf-8: every frame, plus the latest one to each client as it connects
+        D-Bus signal Frame(s) on the same object: the same line, for the Plasma wallpaper (QML
+        has no sockets either)
+
+Every frame is rebuilt to the contract's schema before it goes out: exactly the contract's keys,
+at most 16 non-minimised windows in the order received (top of the stack first), rects clamped
+to [0, 1], velocities to [-4, 4]. A frame that cannot be read is dropped.
+
+If the bridge says nothing for 6 s (script unloaded, KWin restarting) one empty frame is sent,
+so no consumer keeps a stale window or a stale fullscreen pause.
+
+  --mock      no KWin: synthesise one window being dragged in a slow circle (demos, tests)
+  --no-dbus   serve the socket only (with --mock: needs no session bus)
+"""
+import asyncio, json, math, os, signal, sys, time
+from pathlib import Path
+
+RUNTIME = Path(os.getenv('XDG_RUNTIME_DIR', f'/run/user/{os.getuid()}'))
+SOCK = RUNTIME / 'jarrah-haze-kwin.sock'
+BUS_NAME, BUS_PATH = 'org.magpie231.JarrahHaze.KWin', '/org/magpie231/JarrahHaze/KWin'
+OUTPUT = 'DP-1'
+MAX_WINDOWS, V_MAX = 16, 4.0
+BRIDGE_TIMEOUT = 6.0
+
+
+def unit(v):
+    return round(min(1.0, max(0.0, float(v))), 4)
+
+
+def normalise(text):
+    """One Push payload -> a contract frame (dict), or None if it is not one."""
+    try:
+        src = json.loads(text)
+        size = src.get('logical_size', [0, 0])
+        frame = dict(ts_ms=int(src.get('ts_ms') or time.time() * 1000), output=str(src.get('output', OUTPUT)),
+                     logical_size=[int(size[0]), int(size[1])], windows=[])
+        for w in src.get('windows', []):
+            if w.get('minimized'):
+                continue
+            x, y = unit(w['x']), unit(w['y'])
+            frame['windows'].append(dict(
+                id=str(w['id']), x=x, y=y, w=round(min(unit(w['w']), 1.0 - x), 4), h=round(min(unit(w['h']), 1.0 - y), 4),
+                vx=round(max(-V_MAX, min(V_MAX, float(w.get('vx', 0)))), 4),
+                vy=round(max(-V_MAX, min(V_MAX, float(w.get('vy', 0)))), 4),
+                active=bool(w.get('active', False)), minimized=False, fullscreen=bool(w.get('fullscreen', False)),
+                titlebar_h=unit(w.get('titlebar_h', 0))))
+            if len(frame['windows']) == MAX_WINDOWS:
+                break
+        return frame
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+        return None
+
+
+def empty():
+    return dict(ts_ms=int(time.time() * 1000), output=OUTPUT, logical_size=[0, 0], windows=[])
+
+
+def mock(t):
+    cx, cy = 0.5 + 0.22 * math.cos(t * 0.8), 0.45 + 0.16 * math.sin(t * 0.8)
+    return dict(ts_ms=int(time.time() * 1000), output=OUTPUT, logical_size=[3840, 2160], windows=[dict(
+        id='mock-1', x=cx - 0.15, y=cy - 0.18, w=0.30, h=0.36, vx=-0.22 * 0.8 * math.sin(t * 0.8), vy=0.16 * 0.8 * math.cos(t * 0.8),
+        active=True, minimized=False, fullscreen=False, titlebar_h=0.016)])
+
+
+class Relay:
+    def __init__(self, dbus):
+        self.peers = set()
+        self.line = (json.dumps(empty(), separators=(',', ':')) + '\n').encode()
+        self.heard = None           # monotonic time of the bridge's last frame
+        self.bus = None
+        if dbus:
+            from gi.repository import Gio, GLib
+            self.Gio, self.GLib = Gio, GLib
+            self.bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+            node = Gio.DBusNodeInfo.new_for_xml(
+                f'<node><interface name="{BUS_NAME}">'
+                '<method name="Push"><arg type="s" direction="in"/></method>'
+                '<method name="Latest"><arg type="s" direction="out"/></method>'
+                '<signal name="Frame"><arg type="s"/></signal></interface></node>')
+            self.bus.register_object(BUS_PATH, node.interfaces[0], self.on_call, None, None)
+            Gio.bus_own_name_on_connection(self.bus, BUS_NAME, Gio.BusNameOwnerFlags.NONE, None, None)
+
+    def on_call(self, bus, sender, path, iface, method, params, invocation):
+        if method == 'Latest':
+            invocation.return_value(self.GLib.Variant('(s)', (self.line.decode().rstrip('\n'),)))
+            return
+        invocation.return_value(None)
+        frame = normalise(params.unpack()[0])
+        if frame is not None:
+            self.heard = time.monotonic()
+            self.publish(frame)
+
+    def publish(self, frame):
+        text = json.dumps(frame, separators=(',', ':'))
+        self.line = (text + '\n').encode()
+        for w in tuple(self.peers):
+            if w.transport.get_write_buffer_size() > 262144:
+                w.close()           # reader stalled
+            elif not w.is_closing():
+                w.write(self.line)
+        if self.bus is not None:
+            self.bus.emit_signal(None, BUS_PATH, BUS_NAME, 'Frame', self.GLib.Variant('(s)', (text,)))
+
+    async def client(self, reader, writer):
+        self.peers.add(writer)
+        try:
+            writer.write(self.line)
+            await reader.read()     # until the peer hangs up
+        except OSError:
+            pass
+        finally:
+            self.peers.discard(writer)
+            writer.close()
+
+    async def run(self, mocking):
+        os.umask(0o077)
+        SOCK.unlink(missing_ok=True)
+        server = await asyncio.start_unix_server(self.client, path=str(SOCK))
+        t0 = time.monotonic()
+        async with server:
+            while True:
+                if mocking:
+                    self.publish(normalise(json.dumps(mock(time.monotonic() - t0))))
+                    await asyncio.sleep(1 / 60)
+                    continue
+                if self.heard is not None and time.monotonic() - self.heard > BRIDGE_TIMEOUT:
+                    self.heard = None
+                    self.publish(empty())
+                await asyncio.sleep(1.0)
+
+
+def main():
+    mocking, dbus = '--mock' in sys.argv, '--no-dbus' not in sys.argv
+    if '--help' in sys.argv or '-h' in sys.argv:
+        print(__doc__)
+        return
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    try:
+        if dbus:
+            from gi.events import GLibEventLoopPolicy
+            GLibEventLoopPolicy().get_event_loop().run_until_complete(Relay(True).run(mocking))
+        else:
+            asyncio.run(Relay(False).run(mocking))
+    except KeyboardInterrupt:
+        pass
+    finally:
+        SOCK.unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    main()

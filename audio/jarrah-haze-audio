@@ -1,0 +1,316 @@
+#!/usr/bin/python3
+"""jarrah-haze-audio — the Audacious-only 16-band FFT daemon (CONTRACT.md 5.3.4).
+
+Gate    D-Bus MPRIS org.mpris.MediaPlayer2.audacious, and nothing else. Capture exists only
+        while that name is on the bus AND its PlaybackStatus is "Playing".
+Capture pw-cat --record --target <object.serial> on the one PipeWire node that is a
+        Stream/Output/Audio whose application.process.binary / application.name is "audacious".
+        Never a sink monitor, never the default source: browser, game and notification audio is
+        not in the signal at all. No Audacious node, no capture.
+Out     $XDG_RUNTIME_DIR/jarrah-haze-audio.sock   NDJSON, utf-8, 120 frames a second while
+        playing (2 a second idle, so a consumer can tell the daemon is alive):
+          {"ts_ms", "playing", "bands": [16 x 0..1], "sub_bass", "nod_env", "high_sparkle"}
+        D-Bus signal org.magpie231.JarrahHaze.Audio.Frame(s) on /org/magpie231/JarrahHaze/Audio:
+        the same line at 60 Hz, for the Plasma wallpaper (QML has no sockets).
+
+Bands   0-2    20-120 Hz in three log steps; 8 ms attack, 90 ms release (speaker cones, impulses)
+        3-15   120 Hz-16 kHz in thirteen log steps; 18 ms attack, 240 ms release
+        sub_bass      mean of bands 0-2
+        nod_env       mean of bands 0-3 through a 2 Hz low-pass (the lazy head nod)
+        high_sparkle  mean of bands 6-15
+Stop    When Audacious pauses, stops or quits, capture is detached at once and every value
+        falls to 0.0 on a 250 ms linear ramp from where it was: exactly zero at 250 ms, and
+        exactly zero for as long as Audacious is not playing.
+
+  --synthetic-beat   no MPRIS, no PipeWire: a 120 BPM kick with hats, as if Audacious were playing
+  --no-dbus          socket only (with --synthetic-beat: needs no session bus)
+"""
+import asyncio, atexit, json, math, os, signal, subprocess, sys, threading, time
+from pathlib import Path
+
+import numpy as np
+
+RATE_HZ = 120
+RUNTIME = Path(os.getenv('XDG_RUNTIME_DIR', f'/run/user/{os.getuid()}'))
+SOCK = RUNTIME / 'jarrah-haze-audio.sock'
+BUS_NAME, BUS_PATH = 'org.magpie231.JarrahHaze.Audio', '/org/magpie231/JarrahHaze/Audio'
+MPRIS_NAME, MPRIS_PATH = 'org.mpris.MediaPlayer2.audacious', '/org/mpris/MediaPlayer2'
+N_BANDS, N_FFT, HOP, SR = 16, 4096, 512, 48000
+EDGES = np.concatenate((np.geomspace(20.0, 120.0, 4), np.geomspace(120.0, 16000.0, 14)[1:]))
+DECAY_S = 0.250
+NOD_CUTOFF_HZ = 2.0
+
+
+def coef(ms):
+    return 1 - math.exp(-1000 / RATE_HZ / ms)
+
+
+ATTACK = np.array([coef(8)] * 3 + [coef(18)] * 13)
+RELEASE = np.array([coef(90)] * 3 + [coef(240)] * 13)
+
+
+class Spectrum:
+    """FFT -> 16 bands in 0..1 (raw; Envelope applies attack and release)."""
+
+    def __init__(self):
+        freqs = np.fft.rfftfreq(N_FFT, 1 / SR)
+        self.slices = []
+        for lo, hi in zip(EDGES, EDGES[1:]):
+            a = int(np.searchsorted(freqs, lo))
+            self.slices.append((a, max(a + 1, int(np.searchsorted(freqs, hi)))))
+        self.tilt = (np.sqrt(EDGES[:-1] * EDGES[1:]) / 1000.0) ** 0.75      # music falls ~4.5 dB / octave
+        self.window = np.hanning(N_FFT)
+        self.ref = 1e-2                 # slow-decay loudness reference (auto gain)
+        self.raw = np.zeros(N_BANDS)
+
+    def feed(self, mono):
+        mag = np.abs(np.fft.rfft(mono * self.window)) / (N_FFT / 4)
+        e = np.array([np.sqrt(np.mean(mag[a:b] ** 2)) for a, b in self.slices]) * self.tilt
+        self.ref = max(float(e.max()), self.ref * 0.9995, 4e-3)
+        self.raw = np.clip(e / self.ref, 0.0, 1.0) ** 0.8
+
+    def silence(self):
+        self.raw = np.zeros(N_BANDS)
+
+
+def audacious_node(dump):
+    """object.serial of Audacious's own output stream in a pw-dump listing, or None.
+    Only a Stream/Output/Audio node whose process binary or application name IS audacious."""
+    for o in dump:
+        p = (o.get('info') or {}).get('props') or {}
+        if p.get('media.class') != 'Stream/Output/Audio':
+            continue
+        binary = str(p.get('application.process.binary', '')).lower()
+        name = str(p.get('application.name', '')).lower()
+        if binary == 'audacious' or name == 'audacious':
+            return p.get('object.serial', o.get('id'))
+    return None
+
+
+def pw_dump():
+    try:
+        return json.loads(subprocess.run(['pw-dump'], capture_output=True, timeout=2).stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
+
+
+class Capture:
+    """Runs pw-cat against Audacious's own stream, and only while `want` is set."""
+
+    def __init__(self):
+        self.spectrum = Spectrum()
+        self.want = False
+        self.proc = None
+        atexit.register(lambda: self.proc and self.proc.kill())
+        threading.Thread(target=self.run, daemon=True).start()
+
+    def detach(self):
+        self.want = False
+        proc = self.proc
+        if proc is not None:
+            proc.kill()                 # unblocks the reader; the stream link is gone immediately
+        self.spectrum.silence()
+
+    def run(self):
+        nbytes = HOP * 2 * 2            # stereo s16
+        while True:
+            if not self.want:
+                self.spectrum.silence()
+                time.sleep(0.05)
+                continue
+            node = audacious_node(pw_dump())
+            if node is None:
+                time.sleep(0.3)         # playing, but the stream is not up yet
+                continue
+            cmd = ['pw-cat', '--record', '--raw', '--rate', str(SR), '--channels', '2', '--format', 's16',
+                   '--latency', '10ms', '-P', '{node.name=jarrah-haze-analyzer node.dont-reconnect=true}',
+                   '--target', str(node), '-']
+            try:
+                proc = self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            except OSError:
+                time.sleep(2)
+                continue
+            ring = np.zeros(N_FFT)
+            while self.want:
+                raw = proc.stdout.read(nbytes)
+                if len(raw) < nbytes:
+                    break               # the stream went away (track change, Audacious quit)
+                new = np.frombuffer(raw, '<i2').reshape(-1, 2).mean(axis=1) / 32768
+                ring = np.concatenate((ring[HOP:], new))
+                self.spectrum.feed(ring)
+            proc.kill()
+            proc.wait()
+            self.proc = None
+            self.spectrum.silence()
+            time.sleep(0.1)
+
+
+class Mpris:
+    """Follows org.mpris.MediaPlayer2.audacious only: name owner + PropertiesChanged, no polling."""
+
+    def __init__(self, bus, Gio, GLib):
+        self.playing, self.owner, self.GLib, self.Gio = False, None, GLib, Gio
+        bus.signal_subscribe(None, 'org.freedesktop.DBus.Properties', 'PropertiesChanged', MPRIS_PATH,
+                             'org.mpris.MediaPlayer2.Player', Gio.DBusSignalFlags.NONE, self.changed)
+        Gio.bus_watch_name_on_connection(bus, MPRIS_NAME, Gio.BusNameWatcherFlags.NONE, self.appeared, self.vanished)
+
+    def appeared(self, bus, name, owner):
+        self.owner = owner
+        bus.call(MPRIS_NAME, MPRIS_PATH, 'org.freedesktop.DBus.Properties', 'Get',
+                 self.GLib.Variant('(ss)', ('org.mpris.MediaPlayer2.Player', 'PlaybackStatus')), None,
+                 self.Gio.DBusCallFlags.NO_AUTO_START, 1000, None, self.got)
+
+    def vanished(self, bus, name):
+        self.owner, self.playing = None, False
+
+    def got(self, bus, res):
+        try:
+            self.playing = bus.call_finish(res).unpack()[0] == 'Playing'
+        except self.GLib.Error:
+            pass
+
+    def changed(self, bus, sender, path, iface, signal_name, params):
+        if sender == self.owner:        # other players share this object path
+            props = params.unpack()[1]
+            if 'PlaybackStatus' in props:
+                self.playing = props['PlaybackStatus'] == 'Playing'
+
+
+class Envelope:
+    """Raw bands -> the frame's values. step(playing, raw, dt) once per output frame."""
+
+    def __init__(self):
+        self.bands = np.zeros(N_BANDS)
+        self.nod = 0.0
+        self.stopped_for = DECAY_S      # seconds since playing ended
+        self.held = np.zeros(N_BANDS)   # values at the moment it ended
+        self.held_nod = 0.0
+
+    def step(self, playing, raw, dt):
+        if playing:
+            self.stopped_for = 0.0
+            up = raw > self.bands
+            self.bands += (raw - self.bands) * np.where(up, ATTACK, RELEASE)
+            target = float(self.bands[0:4].mean())
+            self.nod += (target - self.nod) * (1 - math.exp(-2 * math.pi * NOD_CUTOFF_HZ * dt))
+            self.held, self.held_nod = self.bands.copy(), self.nod
+        else:
+            # a linear ramp from the held values: exactly zero DECAY_S after playback ended
+            self.stopped_for = min(DECAY_S, self.stopped_for + dt)
+            k = max(0.0, 1.0 - self.stopped_for / DECAY_S)
+            self.bands = self.held * k
+            self.nod = self.held_nod * k
+            if k == 0.0:
+                self.held = np.zeros(N_BANDS)
+                self.held_nod = 0.0
+        return self.frame(playing)
+
+    def frame(self, playing):
+        b = [round(float(v), 3) for v in self.bands]
+        return dict(ts_ms=int(time.time() * 1000), playing=bool(playing), bands=b,
+                    sub_bass=round(sum(b[0:3]) / 3, 3), nod_env=round(float(self.nod), 3),
+                    high_sparkle=round(sum(b[6:16]) / 10, 3))
+
+    @property
+    def silent(self):
+        return self.stopped_for >= DECAY_S
+
+
+def synthetic(t):
+    """Raw bands of a 120 BPM four-on-the-floor kick with off-beat hats."""
+    beat = (t * 2.0) % 1.0
+    kick = math.exp(-beat * 9.0)
+    hat = math.exp(-((t * 2.0 + 0.5) % 1.0) * 14.0)
+    raw = np.zeros(N_BANDS)
+    raw[0:3] = [kick, kick * 0.95, kick * 0.8]
+    raw[3:6] = [kick * 0.45, 0.25, 0.2]
+    raw[6:16] = 0.12 + 0.55 * hat * np.linspace(0.6, 1.0, 10)
+    return raw
+
+
+class Daemon:
+    def __init__(self, dbus, beat):
+        self.beat, self.peers, self.env = beat, set(), Envelope()
+        self.bus = self.mpris = self.capture = None
+        if dbus:
+            from gi.repository import Gio, GLib
+            self.GLib = GLib
+            self.bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+            node = Gio.DBusNodeInfo.new_for_xml(
+                f'<node><interface name="{BUS_NAME}"><signal name="Frame"><arg type="s"/></signal></interface></node>')
+            self.bus.register_object(BUS_PATH, node.interfaces[0], None, None, None)
+            Gio.bus_own_name_on_connection(self.bus, BUS_NAME, Gio.BusNameOwnerFlags.NONE, None, None)
+            if not beat:
+                self.mpris = Mpris(self.bus, Gio, GLib)
+        if not beat:
+            self.capture = Capture()
+
+    async def client(self, reader, writer):
+        self.peers.add(writer)
+        try:
+            await reader.read()
+        except OSError:
+            pass
+        finally:
+            self.peers.discard(writer)
+            writer.close()
+
+    async def run(self):
+        os.umask(0o077)
+        SOCK.unlink(missing_ok=True)
+        server = await asyncio.start_unix_server(self.client, path=str(SOCK))
+        tick, deadline, t0 = 0, time.monotonic(), time.monotonic()
+        async with server:
+            while True:
+                tick += 1
+                if self.beat:
+                    playing, raw = True, synthetic(time.monotonic() - t0)
+                else:
+                    playing = bool(self.mpris and self.mpris.playing)
+                    if playing:
+                        self.capture.want = True
+                    elif self.capture.want:
+                        self.capture.detach()
+                    raw = self.capture.spectrum.raw if playing else np.zeros(N_BANDS)
+                was_silent = self.env.silent
+                frame = self.env.step(playing, raw, 1 / RATE_HZ)
+                idle = self.env.silent and was_silent
+                if not idle or tick % (RATE_HZ // 2) == 0:
+                    text = json.dumps(frame, separators=(',', ':'))
+                    data = (text + '\n').encode()
+                    for w in tuple(self.peers):
+                        if w.transport.get_write_buffer_size() > 262144:
+                            w.close()
+                        elif not w.is_closing():
+                            w.write(data)
+                    if self.bus is not None and (idle or tick % 2 == 0 or self.env.silent):
+                        self.bus.emit_signal(None, BUS_PATH, BUS_NAME, 'Frame', self.GLib.Variant('(s)', (text,)))
+                deadline += 1 / RATE_HZ
+                delay = deadline - time.monotonic()
+                if delay < -0.5:
+                    deadline = time.monotonic()     # fell behind (suspend): resync
+                await asyncio.sleep(max(0, delay))
+
+
+def main():
+    if '--help' in sys.argv or '-h' in sys.argv:
+        print(__doc__)
+        return
+    beat, dbus = '--synthetic-beat' in sys.argv, '--no-dbus' not in sys.argv
+    if not beat and not dbus:
+        sys.exit('jarrah-haze-audio: --no-dbus needs --synthetic-beat (the Audacious gate is MPRIS on D-Bus)')
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    try:
+        if dbus:
+            from gi.events import GLibEventLoopPolicy
+            GLibEventLoopPolicy().get_event_loop().run_until_complete(Daemon(True, beat).run())
+        else:
+            asyncio.run(Daemon(False, beat).run())
+    except KeyboardInterrupt:
+        pass
+    finally:
+        SOCK.unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    main()

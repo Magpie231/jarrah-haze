@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repo": "Magpie231/jarrah-haze",
   "contract_file": "CONTRACT.md",
-  "updated_at": "2026-12-15T17:58:01Z",
+  "updated_at": "2026-12-15T18:11:38Z",
   "wave_1_raw_art_delivered": true,
   "wave_2_assigned_to": "astra",
   "anchors_locked": true,
@@ -25,15 +25,17 @@
     {
       "order_id": "ASTRA-002",
       "agent": "astra",
-      "status": "OPEN",
+      "status": "DONE",
       "priority": "P1",
       "version": 1,
-      "updated_at": "2026-12-15T17:28:00Z",
+      "updated_at": "2026-12-15T18:11:38Z",
       "file": "orders/astra/ASTRA-002.md",
       "depends_on": [],
       "parallel_bringup_allowed": true,
       "parallel_bringup_flag": "--wave2-handoff",
-      "summary": "v1: Nano Banana quota handoff — author and process Wave 2 assets matching key_art_master_4k.png style (magpie blink/head_nod_down/rip_inhale, side_dp2_1080p, side_hdmi_portrait, and 7 wildlife cameo sprite sheets)."
+      "summary": "v1: Nano Banana quota handoff — author and process Wave 2 assets matching key_art_master_4k.png style (magpie blink/head_nod_down/rip_inhale, side_dp2_1080p, side_hdmi_portrait, and 7 wildlife cameo sprite sheets).",
+      "completed_at": "2026-12-15T18:11:38Z",
+      "commit_sha": "c5222c5fe91179d3e2ceace8bfab01df2bf943ca"
     },
     {
       "order_id": "FABLE-001",

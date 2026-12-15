@@ -1,16 +1,16 @@
 ---
 order_id: ASTRA-002
 agent: astra
-status: OPEN
+status: DONE
 priority: P1
 version: 1
 issued_at: 2026-12-15T17:28:00Z
-updated_at: 2026-12-15T17:28:00Z
+updated_at: 2026-12-15T18:11:38Z
 contract_ref: CONTRACT.md
 depends_on: []
 parallel_bringup_allowed: true
-completed_at: null
-commit_sha: null
+completed_at: 2026-12-15T18:11:38Z
+commit_sha: c5222c5fe91179d3e2ceace8bfab01df2bf943ca
 ---
 
 # Order `ASTRA-002` — Wave 2 Raw & Processed Asset Completion (Nano Banana Quota Handoff)
@@ -75,12 +75,12 @@ You may author these using **headless Blender (`bpy`) with Freestyle hand-inked 
 
 ## 3. Acceptance Checklist
 
-- [ ] All 3 secondary magpie poses (`magpie_blink`, `magpie_head_nod_down`, `magpie_rip_inhale`) saved in `assets/raw/plates/`, processed into `assets/processed/plates/`, and bidirectional DIS optical-flow maps exported in `assets/processed/motion/`.
-- [ ] `side_dp2_1080p.png` (`1920x1080`) and `side_hdmi_portrait.png` (`1080x1920`) saved in `assets/raw/plates/` and processed into `assets/processed/plates/`.
-- [ ] All 7 wildlife cameo sprite sheets saved in `assets/raw/wildlife/`, processed into `assets/processed/wildlife/` with `wildlife_meta.json`.
-- [ ] Every Wave 2 plate passes multi-backdrop halo contact sheet verification (`#555555`, `#FF7A28`, `#0A0F1F`) in `docs/qa/`.
-- [ ] `assets/processed/MANIFEST.json` updated with all Wave 1 + Wave 2 assets.
-- [ ] Updated `orders/astra/ASTRA-002.md` frontmatter, `orders/INDEX.md`, and `orders/orders.json` on completion.
+- [x] All 3 secondary magpie poses (`magpie_blink`, `magpie_head_nod_down`, `magpie_rip_inhale`) saved in `assets/raw/plates/`, processed into `assets/processed/plates/`, and bidirectional DIS optical-flow maps exported in `assets/processed/motion/`.
+- [x] `side_dp2_1080p.png` (`1920x1080`) and `side_hdmi_portrait.png` (`1080x1920`) saved in `assets/raw/plates/` and processed into `assets/processed/plates/`.
+- [x] All 7 wildlife cameo sprite sheets saved in `assets/raw/wildlife/`, processed into `assets/processed/wildlife/` with `wildlife_meta.json`.
+- [x] Every Wave 2 plate passes multi-backdrop halo contact sheet verification (`#555555`, `#FF7A28`, `#0A0F1F`) in `docs/qa/`.
+- [x] `assets/processed/MANIFEST.json` updated with all Wave 1 + Wave 2 assets.
+- [x] Updated `orders/astra/ASTRA-002.md` frontmatter, `orders/INDEX.md`, and `orders/orders.json` on completion.
 
 ---
 
@@ -90,10 +90,10 @@ You may author these using **headless Blender (`bpy`) with Freestyle hand-inked 
 
 ---
 
-## Completion Receipt *(Fill in when marking `DONE`)*
+## Completion Receipt
 
-- **Completed At (UTC):**
-- **Commit SHA / Branch:**
-- **Authoring Method per Asset Group (Rig-Warp / Blender Freestyle / Image-Gen):**
-- **Halo & Optical-Flow QA Summary:**
-- **Notes for Lead & Fable 5.2:**
+- Completed 2026-12-15T18:11:38Z on `main` in [c5222c5](https://github.com/Magpie231/jarrah-haze/commit/c5222c5fe91179d3e2ceace8bfab01df2bf943ca).
+- [Artwork, prompts and edge checks](../../docs/qa/Wave-2.md) cover the registered eyelid edit, articulated head and talon rotation, ImageGen forward lean and two ImageGen monitor extensions. Seven existing ImageGen wildlife studies were registered and repacked into four-frame horizontal strips with [playback metadata](../../assets/processed/wildlife/wildlife_meta.json).
+- The full `--wave2-handoff` build and isolated synthetic suite passed. All 134 entries in the [combined manifest](../../assets/processed/MANIFEST.json) passed checksum verification. All 302,220 Wave 2 boundary pixels passed on the three QA backdrops with at most one code value of rounding error.
+- [Six bidirectional DIS maps](../../docs/qa/wave2_motion.json) improved alignment over static plates. The forward lean uses registered facial landmarks and local DIS refinement. The decoded eye and bill landmarks were within 0.31 px of their targets in both directions at 4K.
+- No offline blockers. Use the new motion map scale from `flow_meta.json` for every pose, including the re-encoded exhale pair. Live compositor timing and playback belong to the runtime and hardware checks.

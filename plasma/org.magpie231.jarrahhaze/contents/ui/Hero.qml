@@ -26,6 +26,7 @@ Item {
     property var windows: []                    // open DP-1 windows from the KWin bridge
     property real ditherFrame: 0
     property bool warming: false                // solver ticks without drawing the 4K passes
+    property bool bongOn: true                  // false: the scene without the bong pass (seam check reference)
     readonly property var meta: Cues.meta
     readonly property var table: meta.anchors
     readonly property bool ready: fluid.ready && tamA.done && tamB.done && gobo.done && paper.done && blue.done
@@ -236,21 +237,25 @@ Item {
 
         ShaderEffect {
             id: bong
+            visible: hero.bongOn
             readonly property var b: hero.meta.bong
-            x: b.rect[0] * hero.width; y: b.rect[1] * hero.height
-            width: b.rect[2] * hero.width; height: b.rect[3] * hero.height
+            // the quad: the textures' rect plus a margin for the ember halo to die away in
+            readonly property real mu: 0.04
+            readonly property real mv: mu * hero.aspect
+            x: (b.rect[0] - mu) * hero.width; y: (b.rect[1] - mv) * hero.height
+            width: (b.rect[2] + 2 * mu) * hero.width; height: (b.rect[3] + 2 * mv) * hero.height
+            property vector4d uQuad: Qt.vector4d(b.rect[0] - mu, b.rect[1] - mv, b.rect[2] + 2 * mu, b.rect[3] + 2 * mv)
             property var uAlbedo: Tex { source: hero.textures + "bong_albedo.png" }
             property var uAux: Tex { source: hero.textures + "bong_aux.png" }
             property var uMasks: Tex { source: hero.textures + "bong_masks.png" }
+            property var uBody: Tex { source: hero.textures + "bong_body.png" }
             property var uScene: back
             property var uBubbles: Tex { source: hero.textures + "bubbles.png" }
             property var uPaper: paper
             property vector4d uRect: Qt.vector4d(b.rect[0], b.rect[1], b.rect[2], b.rect[3])
             property vector4d uBong: Qt.vector4d(hero.cue.bong.milk, hero.cue.bong.bubbles, hero.cue.bong.ember, hero.cue.t % 3600)
-            // the key-art stand-in is an opaque painting of the glass; Astra's pass is a real tint
-            property vector4d uAtlas: Qt.vector4d(b.bubbles.cols, b.bubbles.rows, hero.cue.bong.frame % (b.bubbles.cols * b.bubbles.rows),
-                                                  b.source === "placeholder" ? 0.80 : 0.42)
-            property vector4d uGlass: Qt.vector4d(hero.table.bong.waterline_v, hero.table.bong.mouthpiece_uv[1], 0.006, hero.aspect)
+            property vector4d uAtlas: Qt.vector4d(b.bubbles.cols, b.bubbles.rows, hero.cue.bong.frame % (b.bubbles.cols * b.bubbles.rows), 0.62)
+            property vector4d uGlass: Qt.vector4d(b.chamber[0], b.chamber[1], 0.005, hero.aspect)
             property vector4d uLight: Qt.vector4d(hero.cue.keyColor[0] * 0.55 + hero.cue.fill[0], hero.cue.keyColor[1] * 0.55 + hero.cue.fill[1],
                                                   hero.cue.keyColor[2] * 0.55 + hero.cue.fill[2], hero.cue.bong.emberSpill)
             property vector4d uEmberAt: Qt.vector4d(hero.table.bong.ember_point_uv[0], hero.table.bong.ember_point_uv[1], 0.011, 0)

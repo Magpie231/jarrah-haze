@@ -422,13 +422,19 @@ def bong(a):
         nrm = f32(Image.open(need[2]).convert('RGB').resize(size, Image.BILINEAR))[..., :2]
         m = f32(Image.open(need[3]).convert('RGBA').resize(size, Image.BILINEAR))
         water, milk, ember = m[..., 1], m[..., 2], m[..., 3]
+        thick = m[..., 0]
+        pitch = 17.0
+        try:
+            pitch = float(json.loads((d / 'bong_meta.json').read_text())['camera']['pitch_deg'])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
         full = abs(size[0] / size[1] - 16 / 9) < 0.01
         rect = [0.0, 0.0, 1.0, 1.0] if full else list(b)      # full canvas, else the contract's bong bbox
         x0, y0, x1, y1 = bbox_of(np.maximum(alpha, ink), 8, alpha.shape)
         rect = [rect[0] + rect[2] * x0 / size[0], rect[1] + rect[3] * y0 / size[1],
                 rect[2] * (x1 - x0) / size[0], rect[3] * (y1 - y0) / size[1]]
         c = (slice(y0, y1), slice(x0, x1))
-        rgb, alpha, ink, nrm, water, milk, ember = (v[c] for v in (dilate_rgb(rgb, alpha), alpha, ink, nrm, water, milk, ember))
+        rgb, alpha, ink, nrm, water, milk, ember, thick = (v[c] for v in (dilate_rgb(rgb, alpha), alpha, ink, nrm, water, milk, ember, thick))
     else:
         # DEV PLACEHOLDER: the bong as painted in the key art, cut out with a hand-traced beaker
         # outline. Stands in until Astra's Blender passes land; never shipped as final art.
@@ -461,10 +467,32 @@ def bong(a):
         milk = body * np.clip((a['bong']['waterline_v'] - v) / 0.004, 0, 1) * (u > a['bong']['base_center_uv'][0] - 0.02)
         e = a['bong']['ember_point_uv']
         ember = np.exp(-(((u - e[0]) * 16 / 9) ** 2 + (v - e[1]) ** 2) / 0.006 ** 2)
+        thick, pitch = alpha * 0.2, 0.0
     u8(np.dstack([rgb, alpha])).save(OUT / 'bong_albedo.png')
     u8(np.dstack([nrm, ink])).save(OUT / 'bong_aux.png')
     u8(np.dstack([water, milk, ember])).save(OUT / 'bong_masks.png')
-    info = dict(rect=rect, source=status['bong'], bubbles=dict(cols=4, rows=4, fps=12))
+    # bong_body: r glass thickness; g, b describe the chamber's cross-section at each row, so the
+    # shader can draw the milk's surface as the ellipse a level ring makes under the render camera
+    # (pitched down `pitch` degrees) instead of a flat line:
+    #   g  0.5 + 0.5 * xn, xn = -1 at the chamber's left wall, +1 at its right wall on this row
+    #   b  8 * (half-width * sin(pitch)) in texture-v units: the ring's vertical semi-axis
+    h, w = milk.shape
+    inside = (water + milk) > 0.5
+    has = inside.any(1)
+    left = np.where(has, inside.argmax(1), 0).astype(np.float32)
+    right = np.where(has, w - 1 - inside[:, ::-1].argmax(1), 0).astype(np.float32)
+    rows = np.nonzero(has)[0]
+    if len(rows):                                   # carry the end rows outward, then smooth down the rows
+        left, right = (np.interp(np.arange(h), rows, v[rows]) for v in (left, right))
+        k = np.ones(9, np.float32) / 9
+        left, right = (np.convolve(np.pad(v, 4, mode='edge'), k, mode='valid') for v in (left, right))
+    half = np.maximum((right - left) / 2, 1.0)
+    xn = np.clip((np.arange(w)[None, :] - ((left + right) / 2)[:, None]) / half[:, None], -1, 1)
+    bulge = np.repeat((half * np.sin(np.radians(pitch)) / h * 8)[:, None], w, 1)
+    u8(np.dstack([thick, xn * 0.5 + 0.5, np.clip(bulge, 0, 1)])).save(OUT / 'bong_body.png')
+    mrows = np.nonzero((milk > 0.5).any(1))[0]
+    chamber = [float(mrows.min() / h), float(mrows.max() / h)] if len(mrows) else [0.0, 1.0]
+    info = dict(rect=rect, source=status['bong'], chamber=chamber, bubbles=dict(cols=4, rows=4, fps=12))
     atlas = d / 'bong_bubbles_atlas.png'
     if atlas.is_file():
         note('bong_bubbles', 'processed')

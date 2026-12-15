@@ -16,6 +16,7 @@ p.add_argument('--t', type=float, help='monotonic seconds')
 p.add_argument('--fft', default=None, help='silent | gentle | bass, one number 0..1, or 16 comma-separated bands')
 p.add_argument('--out', required=True, help='PNG to write')
 p.add_argument('--prestep', type=int, default=600, help='fluid ticks (1/60 s) simulated before the frame, through the cues leading up to --t')
+p.add_argument('--no-bong', action='store_true', help='leave the bong pass out (the reference frame for the quad-seam check)')
 p.add_argument('--windows', default='[]', help='JSON list of DP-1 window rects {x, y, w, h, vx, vy} (uv), solid obstacles for the smoke')
 p.add_argument('--size', default='3840x2160', help='WxH (default, and the only size asserted native: 3840x2160)')
 p.add_argument('--side', action='store_true', help='render Side.qml (a side monitor) instead of the hero')
@@ -79,7 +80,7 @@ if a.debug:
     w, h = meta['fluid']['grid']
 for k, v in dict(snapTod=a.tod, snapT=a.t, snapFft=bands, snapPrestep=max(0, a.prestep), snapOut=str(out), snapWidth=w,
                  snapHeight=h, snapSide=a.side, snapHeroDirection=a.hero_direction, snapBench=a.bench, snapDebug=a.debug or '',
-                 snapWindows=windows, snapTimeout=int(a.timeout * 1000)).items():
+                 snapWindows=windows, snapBong=not a.no_bong, snapTimeout=int(a.timeout * 1000)).items():
     ctx.setContextProperty(k, v)
 engine.load(QUrl.fromLocalFile(str(Path(a.ui) / 'snap.qml')))
 if not engine.rootObjects():

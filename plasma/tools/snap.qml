@@ -22,7 +22,7 @@ Window {
         anchors.fill: parent
         sourceComponent: snapDebug !== "" ? debugView : snapSide ? sideView : heroView
     }
-    Component { id: heroView; Haze.Hero { textures: win.build; cue: win.cue; windows: snapWindows } }
+    Component { id: heroView; Haze.Hero { textures: win.build; cue: win.cue; windows: snapWindows; bongOn: snapBong } }
     Component { id: sideView; Haze.Side { textures: win.build; cue: win.cue; heroDirection: snapHeroDirection } }
     Component {
         id: debugView

@@ -1,6 +1,6 @@
 # `jarrah-haze` — Shared Production Bible (`CONTRACT.md`)
 
-> **Status:** Scaffolded — awaiting Gemini (Banana) 4K Master Concept Key Art (`assets/raw/key_art_master_4k.png`) to lock normalized `(u, v)` anchor coordinates in §3.
+> **Status:** **Wave 1 Raw Art Locked** — Master Concept Key Art (`assets/raw/key_art_master_4k.png`) and all 8 core hero/environment plates delivered; §3 normalized `(u, v)` anchors **LOCKED**. Ready for Astra 6.3 (`ASTRA-001`) and Fable 5.2 (`FABLE-001`) production passes. Wave 2 (secondary magpie poses, side monitor plates, wildlife strips) pending Nano Banana quota reset.
 > **Repository:** `Magpie231/jarrah-haze`
 > **Single Source of Truth:** Every generator (Gemini), offline tech-art script (Astra 6.3), and runtime system/shader (Fable 5.2) MUST conform strictly to the schemas, coordinate spaces, IPC wire formats, and ban list in this document. Any deviation requires updating `CONTRACT.md` first.
 
@@ -72,70 +72,72 @@ All wildlife are authored as hand-inked sprite/plate loops (never procedural GLS
 - **KWin Window Rects:** Normalized to the same top-left origin `[0, 1] x [0, 1]` relative to `DP-1` logical output bounds.
 - **Depth Order (`z_layer`):** `0` = farthest (sky), `100` = nearest (foreground gum leaves / top overlay).
 
-### 3.2 Placeholder Anchor Table (To Be Locked from `assets/raw/key_art_master_4k.png`)
+### 3.2 Locked Anchor Table (Measured from `assets/raw/key_art_master_4k.png`)
 
-> **Action Required (Stage 1):** Once Gemini generates `assets/raw/key_art_master_4k.png`, measure every anchor below and replace `TBD_FROM_KEY_ART` with exact 4-decimal normalized floats, then commit `CONTRACT.md` before running Astra 6.3 or Fable 5.2 production passes.
+> **LOCKED:** Measured directly from `assets/raw/key_art_master_4k.png` (native Nano Banana 16:9 `1344x756` lossless PNG; Astra 6.3 upscales processed plates cleanly with ink-preserving supersampling to `3840x2160` target canvas). All normalized `(u, v)` values are resolution-independent across `16:9`.
 
 ```yaml
 # Canonical 3840x2160 DP-1 anchor table — origin (0,0) = top-left
 canvas:
   width: 3840
   height: 2160
+  raw_plate_native_width: 1344
+  raw_plate_native_height: 756
   aspect: 1.7778
-  key_art_sha256: TBD_FROM_KEY_ART
+  key_art_sha256: 00c008b71ec6a01f2e04e6d74a86ff2b9630254ffe693ea10edf9068b91f5c1b
 
 horizon:
-  darling_scarp_ridge_v: TBD_FROM_KEY_ART   # e.g. 0.4400
-  clearing_ground_line_v: TBD_FROM_KEY_ART  # e.g. 0.6200
+  darling_scarp_ridge_v: 0.3200
+  clearing_ground_line_v: 0.6400
 
 couch:
-  bbox_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  seat_center_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
+  bbox_uvwh: [0.1900, 0.3900, 0.6150, 0.5250]
+  seat_center_uv: [0.4850, 0.6750]
 
 speakers:
   left_armrest:
-    center_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-    radius_u: TBD_FROM_KEY_ART              # normalized to canvas width; height scale = radius_u * (3840/2160)
-    impulse_dir_xy: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]   # unit vector into fluid grid
+    center_uv: [0.3020, 0.6650]
+    radius_u: 0.0340                        # vertical radius in v = radius_u * (16/9) = 0.0604
+    impulse_dir_xy: [-0.3420, -0.9397]      # unit vector outward-left & upward into fluid grid
   right_armrest:
-    center_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-    radius_u: TBD_FROM_KEY_ART
-    impulse_dir_xy: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
+    center_uv: [0.7635, 0.6115]
+    radius_u: 0.0295                        # vertical radius in v = radius_u * (16/9) = 0.0524
+    impulse_dir_xy: [0.3420, -0.9397]       # unit vector outward-right & upward into fluid grid
 
 magpie:
-  bbox_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  head_pivot_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  eye_center_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  beak_exhale_nozzle_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  beak_exhale_dir_xy: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  talon_tap_pivot_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
+  bbox_uvwh: [0.2380, 0.2780, 0.3820, 0.4720]
+  head_pivot_uv: [0.3650, 0.3750]
+  eye_center_uv: [0.3720, 0.3260]
+  beak_exhale_nozzle_uv: [0.4500, 0.3400]
+  beak_exhale_dir_xy: [0.9397, -0.3420]
+  talon_tap_pivot_uv: [0.5780, 0.6080]
 
 sesh_table:
-  bbox_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  surface_v: TBD_FROM_KEY_ART
+  bbox_uvwh: [0.3920, 0.7550, 0.4130, 0.2450]
+  surface_v: 0.8150
 
 bong:
-  bbox_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  base_center_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  waterline_v: TBD_FROM_KEY_ART
-  mouthpiece_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  ember_point_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  ember_light_radius_u: TBD_FROM_KEY_ART    # reach of 1-bounce orange rim spill
+  bbox_uvwh: [0.6420, 0.5620, 0.0720, 0.2440]
+  base_center_uv: [0.6800, 0.7850]
+  waterline_v: 0.7420
+  mouthpiece_uv: [0.6800, 0.5700]
+  ember_point_uv: [0.6515, 0.6920]
+  ember_light_radius_u: 0.2600              # reach of 1-bounce orange rim spill
 
 foreground_canopy:
-  top_gum_leaves_max_v: TBD_FROM_KEY_ART
-  left_branch_max_u: TBD_FROM_KEY_ART
-  right_branch_min_u: TBD_FROM_KEY_ART
+  top_gum_leaves_max_v: 0.1950
+  left_branch_max_u: 0.3650
+  right_branch_min_u: 0.7050
 
 wildlife_zones:
-  roo_corridor_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  fairywren_bush_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  cockatoo_sky_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  bobtail_dirt_uvwh: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  sugarglider_arc_start_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  sugarglider_arc_end_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  frogmouth_perch_uv: [TBD_FROM_KEY_ART, TBD_FROM_KEY_ART]
-  moth_orbit_radius_u: TBD_FROM_KEY_ART
+  roo_corridor_uvwh: [0.0600, 0.4200, 0.8800, 0.1600]
+  fairywren_bush_uvwh: [0.0050, 0.5400, 0.1800, 0.2000]
+  cockatoo_sky_uvwh: [0.2500, 0.0400, 0.5000, 0.2200]
+  bobtail_dirt_uvwh: [0.0200, 0.7600, 0.3600, 0.2200]
+  sugarglider_arc_start_uv: [0.1200, 0.1400]
+  sugarglider_arc_end_uv: [0.8800, 0.2600]
+  frogmouth_perch_uv: [0.8650, 0.1550]
+  moth_orbit_radius_u: 0.0450
 ```
 
 ---
@@ -158,23 +160,23 @@ Any PR, generated plate, processed texture, or shader violating any item below M
 ### 5.1 Stage 1 — Gemini (Banana) Raw Plates (`assets/raw/`)
 All raw plates are 8-bit or 16-bit sRGB PNGs on pure `#000000` matte (except `key_art_master_4k.png` which is full-frame reference). Uniform overcast/diffuse lighting only; zero baked lighting effects.
 
-| File Path | Resolution | Purpose |
-| :--- | :--- | :--- |
-| `assets/raw/key_art_master_4k.png` | `3840x2160` | Composition & color-key master locking §3 anchors (not composited directly at runtime) |
-| `assets/raw/plates/bg_scarp_ridge.png` | `3840x2160` | Distant Darling Scarp horizon ridge (sky-free, `#000000` sky) |
-| `assets/raw/plates/mid_jarrah_clearing.png` | `3840x2160` | Mid-ground jarrah/marri trunks, banksias, balga grasstrees (`#000000` matte) |
-| `assets/raw/plates/ground_laterite_balga.png` | `3840x2160` | Red laterite dirt clearing floor & low shrubs (`#000000` matte) |
-| `assets/raw/plates/couch_speakers.png` | `3840x2160` | Sun-bleached 80s floral bush couch with bolted front armrest speakers (`#000000` matte) |
-| `assets/raw/plates/sesh_table.png` | `3840x2160` | Timber/milk-crate bush table with chop bowl, scissors, bag, Bic, ashtray (`#000000` matte) |
-| `assets/raw/plates/magpie_idle_slouch.png` | `3840x2160` | Base slouched magpie body + idle head (`#000000` matte) |
-| `assets/raw/plates/magpie_head_nod_down.png` | `3840x2160` | Modular head-nod extreme pose for optical-flow interpolation (`#000000` matte) |
-| `assets/raw/plates/magpie_rip_inhale.png` | `3840x2160` | Lean-forward bong rip pose (`#000000` matte) |
-| `assets/raw/plates/magpie_exhale.png` | `3840x2160` | Lean-back smoke exhale pose (`#000000` matte) |
-| `assets/raw/plates/magpie_blink.png` | `3840x2160` | Closed/squinted eyelid overlay (`#000000` matte) |
-| `assets/raw/plates/fg_gum_leaves.png` | `3840x2160` | Foreground hanging jarrah/marri gum-leaf framing clusters (`#000000` matte) |
-| `assets/raw/plates/side_dp2_1080p.png` | `1920x1080` | Dark SW WA bush edge extension for `DP-2` (sky-free or matte-ready) |
-| `assets/raw/plates/side_hdmi_portrait.png` | `1080x1920` | Vertical dark SW WA jarrah trunk/foliage extension for `HDMI-A-1` |
-| `assets/raw/wildlife/wildlife_*.png` | Sprite sheets | Hand-inked strips (`roo`, `fairywren`, `cockatoo`, `bobtail`, `sugarglider`, `frogmouth`, `moths`) on `#000000` matte |
+| File Path | Native Res -> Target | Status | Purpose |
+| :--- | :--- | :--- | :--- |
+| `assets/raw/key_art_master_4k.png` | `1344x756` (16:9) | **DELIVERED (Wave 1)** | Composition & color-key master locking §3 anchors (not composited directly at runtime) |
+| `assets/raw/plates/bg_scarp_ridge.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Distant Darling Scarp horizon ridge (sky-free, `#000000` sky) |
+| `assets/raw/plates/mid_jarrah_clearing.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Mid-ground jarrah/marri trunks, banksias, balga grasstrees (`#000000` matte; Astra keys tiny enclosed upper-corner sky pockets) |
+| `assets/raw/plates/ground_laterite_balga.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Red laterite dirt clearing floor & low shrubs (`#000000` matte) |
+| `assets/raw/plates/couch_speakers.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Sun-bleached 80s floral bush couch with bolted front armrest speakers (`#000000` matte) |
+| `assets/raw/plates/sesh_table.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Timber/milk-crate bush table with chop bowl, scissors, bag, Bic, ashtray, bong removed (`#000000` matte) |
+| `assets/raw/plates/magpie_idle_slouch.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Base slouched magpie body + idle head (`#000000` matte) |
+| `assets/raw/plates/magpie_exhale.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Pixel-registered lean-back smoke exhale pose, zero baked smoke (`#000000` matte) |
+| `assets/raw/plates/fg_gum_leaves.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Foreground hanging jarrah/marri gum-leaf framing clusters (`#000000` matte; Astra cleans slight pale wash on top border gaps) |
+| `assets/raw/plates/magpie_head_nod_down.png` | `1344x756` -> `3840x2160` | `PENDING_WAVE_2` | Modular head-nod extreme pose for optical-flow interpolation |
+| `assets/raw/plates/magpie_rip_inhale.png` | `1344x756` -> `3840x2160` | `PENDING_WAVE_2` | Lean-forward bong rip pose |
+| `assets/raw/plates/magpie_blink.png` | `1344x756` -> `3840x2160` | `PENDING_WAVE_2` | Closed/squinted eyelid overlay |
+| `assets/raw/plates/side_dp2_1080p.png` | `1920x1080` | `PENDING_WAVE_2` | Dark SW WA bush edge extension for `DP-2` |
+| `assets/raw/plates/side_hdmi_portrait.png` | `1080x1920` | `PENDING_WAVE_2` | Vertical dark SW WA jarrah trunk/foliage extension for `HDMI-A-1` |
+| `assets/raw/wildlife/wildlife_*.png` | Sprite sheets | `PENDING_WAVE_2` | Hand-inked strips (`roo`, `fairywren`, `cockatoo`, `bobtail`, `sugarglider`, `frogmouth`, `moths`) on `#000000` matte |
 
 ---
 
@@ -334,8 +336,8 @@ Must render headless deterministic native **`3840x2160` PNG** captures to `qa_ou
 
 ## 6. Milestone Sign-Off Checklist
 
-- [ ] **M0 — Scaffold & Bible:** Repo created (`Magpie231/jarrah-haze`), `CONTRACT.md`, `prompts/astra_6_3.md`, `prompts/fable_5_2.md` pushed.
-- [ ] **M1 — Key Art & Raw Plates (Gemini):** `key_art_master_4k.png` + all flat `#000000` plates delivered; §3 anchor table locked with real floats.
+- [x] **M0 — Scaffold & Bible:** Repo created (`Magpie231/jarrah-haze`), `CONTRACT.md`, `AGENTS.md`, `orders/`, and standing prompts pushed.
+- [ ] **M1 — Key Art & Raw Plates (Gemini):** **Wave 1 DONE** (`key_art_master_4k.png` + all 8 core hero/environment plates delivered; §3 anchor table **LOCKED**). Wave 2 (secondary magpie poses, side extensions, wildlife strips) pending Nano Banana quota reset.
 - [ ] **M2 — Offline Tech-Art & QA (Astra 6.3):** All ink-separated normals, padded premultiplied RGBA, SDFs, 6-level TAMs, Blender bong passes, 33.5°S solar LUTs, speaker maps, curl noise, fluid calibration, and multi-backdrop halo contact sheets verified.
 - [ ] **M3 — Runtime Compositor & Systems (Fable 5.2):** Plasma 6 `qsb` wallpaper, `DP-2`/`HDMI-A-1` extensions, KWin 6 NDJSON bridge, click-through `layer-shell` wisp overlay, Audacious-only FFT daemon, all 6 `snap-stage.sh` 4K captures passing, and `--rollback` tested.
 - [ ] **M4 — Live 120Hz Hardware Audit:** `wf-recorder` 120Hz capture on RX 7900 XT verifying `<= 4ms` GPU frame time, `0%` interior window text degradation, and live Audacious beat-sync.

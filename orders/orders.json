@@ -2,33 +2,35 @@
   "schema_version": 1,
   "repo": "Magpie231/jarrah-haze",
   "contract_file": "CONTRACT.md",
-  "updated_at": "2026-12-15T17:12:00Z",
+  "updated_at": "2026-12-15T17:25:00Z",
+  "wave_1_raw_art_delivered": true,
+  "anchors_locked": true,
   "orders": [
     {
       "order_id": "ASTRA-001",
       "agent": "astra",
       "status": "OPEN",
       "priority": "P0",
-      "version": 1,
-      "updated_at": "2026-12-15T17:12:00Z",
+      "version": 2,
+      "updated_at": "2026-12-15T17:25:00Z",
       "file": "orders/astra/ASTRA-001.md",
       "depends_on": [],
       "parallel_bringup_allowed": true,
-      "parallel_bringup_flag": "--synthetic-test",
-      "summary": "Build offline tech-art, Blender beaker bong, 33.5S Hosek-Wilkie LUT, fluid calibration, and multi-backdrop/wf-recorder QA pipeline."
+      "parallel_bringup_flag": "--wave1-production",
+      "summary": "v2: Wave 1 raw art (key art + 8 core plates) delivered & CONTRACT.md §3 anchors locked. Run full production offline tech-art, Blender beaker bong, 33.5S Hosek-Wilkie LUT, fluid calibration, and multi-backdrop/wf-recorder QA pipeline."
     },
     {
       "order_id": "FABLE-001",
       "agent": "fable",
       "status": "OPEN",
       "priority": "P0",
-      "version": 1,
-      "updated_at": "2026-12-15T17:12:00Z",
+      "version": 2,
+      "updated_at": "2026-12-15T17:25:00Z",
       "file": "orders/fable/FABLE-001.md",
       "depends_on": [],
       "parallel_bringup_allowed": true,
       "parallel_bringup_flag": "--dev-placeholders",
-      "summary": "Build Plasma 6 qsb compositor, 2D Navier-Stokes solver, KWin 6 NDJSON bridge, click-through layer-shell SDF wisp overlay, Audacious-only PipeWire FFT daemon, snap-stage.sh, and install.sh --rollback."
+      "summary": "v2: CONTRACT.md §3 anchors locked. Build Plasma 6 qsb compositor, 2D Navier-Stokes solver, KWin 6 NDJSON bridge, click-through layer-shell SDF wisp overlay, Audacious-only PipeWire FFT daemon, snap-stage.sh, and install.sh --rollback."
     }
   ]
 }

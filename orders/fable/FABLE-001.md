@@ -3,9 +3,9 @@ order_id: FABLE-001
 agent: fable
 status: OPEN
 priority: P0
-version: 1
+version: 2
 issued_at: 2026-12-15T17:12:00Z
-updated_at: 2026-12-15T17:12:00Z
+updated_at: 2026-12-15T17:25:00Z
 contract_ref: CONTRACT.md
 parallel_bringup_allowed: true
 completed_at: null
@@ -26,8 +26,9 @@ Build the complete runtime graphics and Wayland systems stack for **`jarrah-haze
 - **`DP-1`** (`3840x2160` @ 120Hz HDR, 43" primary): Full hero compositor, 2D Navier-Stokes smoke solver, glass bong refraction/bubbles/ember, embedded speaker cones, wildlife cameos, click-through top wisp overlay (**target GPU frame time <= 4.0 ms**).
 - **`DP-2`** (`1920x1080` landscape) & **`HDMI-A-1`** (`1080x1920` portrait): Lightweight dark SW WA bush edge extensions synced to the exact same 24-hour `solar_params_24h` LUT & ambient tint (**zero fluid solver or wisp overlay overhead**).
 
-- **If `assets/processed/MANIFEST.json` is not yet populated by Astra 6.3:**
-  - Implement a clean `--dev-placeholders` runtime fallback loader that auto-loads real Astra textures from `assets/processed/` whenever present and falls back gracefully to tagged placeholder buffers during bring-up, so every `qsb` shader, IPC daemon, `tools/snap-stage.sh` capture, and `tools/install.sh` dry-run compiles and passes immediately.
+- **`CONTRACT.md` §3 ANCHORS ARE NOW LOCKED (Wave 1 Art Delivered)!**
+  - Read all exact normalized `(u, v)` speaker centers/radii, beak exhale nozzle, bong/ember coordinates, and wildlife zones directly from `CONTRACT.md` §3.
+  - While Astra 6.3 executes `ASTRA-001` v2 to generate `assets/processed/MANIFEST.json`, build and test against `--dev-placeholders` (auto-binding real `assets/processed/` outputs the instant Astra pushes them, and gracefully falling back for Wave 2 secondary poses/side extensions/wildlife until Wave 2 drops).
 
 ---
 
@@ -107,6 +108,7 @@ Compile every shader via the native Debian `forky/sid` Qt 6 `qsb` binary with ze
 
 ## Revision Log
 
+- `v2` (`2026-12-15T17:25Z`): `CONTRACT.md` §3 normalized anchors locked from Wave 1 Key Art (`assets/raw/key_art_master_4k.png`). Bind real anchor coordinates directly; keep graceful Wave 2 fallbacks for pending secondary poses/wildlife/side plates.
 - `v1` (`2026-12-15T17:12Z`): Initial order issued by Tech Art & Engineering Lead.
 
 ---

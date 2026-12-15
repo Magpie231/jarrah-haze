@@ -3,9 +3,9 @@ order_id: ASTRA-001
 agent: astra
 status: OPEN
 priority: P0
-version: 1
+version: 2
 issued_at: 2026-12-15T17:12:00Z
-updated_at: 2026-12-15T17:12:00Z
+updated_at: 2026-12-15T17:25:00Z
 contract_ref: CONTRACT.md
 parallel_bringup_allowed: true
 completed_at: null
@@ -24,11 +24,14 @@ commit_sha: null
 
 Build the complete, deterministic Python 3.11+ offline tech-art and QA pipeline for **`jarrah-haze`** (`Magpie231/jarrah-haze`), targeting KDE Plasma 6 Wayland on Debian `forky/sid` (AMD RX 7900 XT, Ryzen 7 9800X3D, `DP-1` 3840x2160@120Hz HDR + `DP-2` 1920x1080 + `HDMI-A-1` 1080x1920).
 
-- **If `assets/raw/plates/` is still awaiting Gemini 4K plates or `CONTRACT.md` §3 still has `TBD_FROM_KEY_ART`:**
-  1. Build every production script so it reads `CONTRACT.md` and `assets/raw/` directly with zero hardcoded paths.
-  2. Run and verify the entire end-to-end pipeline in **`--synthetic-test`** mode (generating synthetic hand-inked comic test plates in `qa_out/synthetic/` so `assets/processed/` stays clean for real plates, while deterministic plate-independent assets — TAMs, paper/Ben-Day/blue-noise atlas, 33.5°S Hosek-Wilkie 24h LUTs, curl noise, fluid calibration, and canopy gobo — CAN be written straight to `assets/processed/` right now!).
-  3. Record which plate-independent assets are already production-ready in your Completion Receipt so Fable 5.2 can consume them immediately.
-- **Once real Gemini plates & locked §3 anchors exist:** run `python3 scripts/build_all.py` to populate all of `assets/processed/`, `assets/processed/MANIFEST.json`, and `docs/qa/halo_contact_sheet_*.png`.
+- **WAVE 1 RAW ART & §3 ANCHORS ARE NOW LIVE & LOCKED!**
+  - `assets/raw/key_art_master_4k.png` and all **8 core hero/environment plates** (`bg_scarp_ridge.png`, `mid_jarrah_clearing.png`, `ground_laterite_balga.png`, `couch_speakers.png`, `sesh_table.png`, `fg_gum_leaves.png`, `magpie_idle_slouch.png`, `magpie_exhale.png`) are committed at native Nano Banana `1344x756` (exact 16:9).
+  - **Run FULL PRODUCTION (`python3 scripts/build_all.py`) right now** on all 8 delivered plates + all plate-independent assets (TAMs, paper/Ben-Day/blue-noise atlas, Blender beaker bong aligned to locked `bong` anchors, canopy gobos, 33.5°S Hosek-Wilkie 24h LUTs, `magpie_idle_slouch <-> magpie_exhale` DIS optical flow, exact radial speaker excursion map from locked `speakers` anchors, curl noise, fluid calibration, and multi-backdrop halo contact sheets)!
+  - **Critical Wave 1 Processing Directives:**
+    1. **4K Ink-Preserving Upscaling:** Upscale processed `1344x756` plates cleanly to `3840x2160` (e.g., Lanczos / ESRGAN-safe or crisp unsharp-masked ink reconstruction) so `ink_mask.png`, `albedo_pm.png`, `normal.png`, `depth.png`, and `sdf.png` match native `DP-1` 4K resolution with zero blurry ink lines.
+    2. **Strict Exterior Flood-Fill Matting (Interior Black Protection):** `magpie_idle_slouch.png` and `magpie_exhale.png` have jet-black plumage and heavy black ink outlines. NEVER use naive luminance thresholding — use exterior border flood-fill + morphological closing / interior hole filling so interior black feathers and ink stay `alpha = 1.0`.
+    3. **Upper-Corner Sky Pocket Cleanup:** In `mid_jarrah_clearing.png` (tiny enclosed pale beige/grey sky pockets between the upper outer branches) and `fg_gum_leaves.png` (slight pale wash in top-edge gaps), key out high-luminance low-chroma sky pockets in `v < 0.25` to `alpha = 0` so the live 24h sky shows cleanly through the upper canopy.
+    4. **Wave 2 Gracefulness:** Missing Wave 2 plates (`magpie_head_nod_down`, `magpie_rip_inhale`, `magpie_blink`, `side_dp2_1080p`, `side_hdmi_portrait`, `wildlife_*`) must log a clean warning and skip gracefully without failing `build_all.py` — re-running `build_all.py` later will pick them up automatically.
 
 ---
 
@@ -102,6 +105,7 @@ Headless execution: `blender --background --python scripts/blender_bong_and_gobo
 
 ## Revision Log
 
+- `v2` (`2026-12-15T17:25Z`): **Wave 1 raw art delivered & `CONTRACT.md` §3 anchors locked!** Switched from `--synthetic-test` bring-up to live production run on all 8 core plates + all plate-independent assets; added 4K ink-preserving upscale, interior-black flood-fill matting, and upper-corner sky pocket cleanup directives.
 - `v1` (`2026-12-15T17:12Z`): Initial order issued by Tech Art & Engineering Lead.
 
 ---

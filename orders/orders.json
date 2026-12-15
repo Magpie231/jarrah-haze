@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repo": "Magpie231/jarrah-haze",
   "contract_file": "CONTRACT.md",
-  "updated_at": "2026-12-15T18:51:13Z",
+  "updated_at": "2026-12-15T19:04:30Z",
   "wave_1_raw_art_delivered": true,
   "wave_2_assigned_to": "astra",
   "wave_2_delivered": true,
@@ -70,16 +70,18 @@
     {
       "order_id": "FABLE-002",
       "agent": "fable",
-      "status": "OPEN",
+      "status": "DONE",
       "priority": "P0",
       "version": 1,
-      "updated_at": "2026-12-15T18:28:00Z",
+      "updated_at": "2026-12-15T19:04:30Z",
       "file": "orders/fable/FABLE-002.md",
       "depends_on": [
         "ASTRA-003"
       ],
       "parallel_bringup_allowed": false,
-      "summary": "v1: Bong shader polish after ASTRA-003 — eliminate rectangular ember-halo quad seam, composite full-strength unlit Freestyle ink + gouache highlights/contact shadow, align curved water/milk meniscus, re-run all 6 tools/snap-stage.sh 4K captures, and generate docs/qa/bong_runtime_compare.png."
+      "summary": "v1: Bong shader polish after ASTRA-003 — eliminate rectangular ember-halo quad seam, composite full-strength unlit Freestyle ink + gouache highlights/contact shadow, align curved water/milk meniscus, re-run all 6 tools/snap-stage.sh 4K captures, and generate docs/qa/bong_runtime_compare.png.",
+      "completed_at": "2026-12-15T19:04:30Z",
+      "commit_sha": "67c7375629e0931b97938f02407e34bedbe999b0"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repo": "Magpie231/jarrah-haze",
   "contract_file": "CONTRACT.md",
-  "updated_at": "2026-12-15T18:28:00Z",
+  "updated_at": "2026-12-15T18:51:13Z",
   "wave_1_raw_art_delivered": true,
   "wave_2_assigned_to": "astra",
   "wave_2_delivered": true,
@@ -56,14 +56,16 @@
     {
       "order_id": "ASTRA-003",
       "agent": "astra",
-      "status": "OPEN",
+      "status": "DONE",
       "priority": "P0",
       "version": 1,
-      "updated_at": "2026-12-15T18:28:00Z",
+      "updated_at": "2026-12-15T18:51:13Z",
       "file": "orders/astra/ASTRA-003.md",
       "depends_on": [],
       "parallel_bringup_allowed": false,
-      "summary": "v1: Bong AAA comic polish — 16-18 deg 3/4 perspective chunky borosilicate Blender model (inner walls, submerged downstem, ice pinch, elliptical mouthpiece/base/meniscus), bold Mignola/Hewlett Freestyle ink weight, gouache glass highlights + base contact shadow, curved masks, and docs/qa/bong_polish_compare.png."
+      "summary": "v1: Bong AAA comic polish — 16-18 deg 3/4 perspective chunky borosilicate Blender model (inner walls, submerged downstem, ice pinch, elliptical mouthpiece/base/meniscus), bold Mignola/Hewlett Freestyle ink weight, gouache glass highlights + base contact shadow, curved masks, and docs/qa/bong_polish_compare.png.",
+      "completed_at": "2026-12-15T18:51:13Z",
+      "commit_sha": "a3e70f3402a13c7c2cb526675d53ce219120ed54"
     },
     {
       "order_id": "FABLE-002",

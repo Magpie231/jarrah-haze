@@ -1,16 +1,16 @@
 ---
 order_id: ASTRA-003
 agent: astra
-status: OPEN
+status: DONE
 priority: P0
 version: 1
 issued_at: 2026-12-15T18:28:00Z
-updated_at: 2026-12-15T18:28:00Z
+updated_at: 2026-12-15T18:51:13Z
 contract_ref: CONTRACT.md
 depends_on: []
 parallel_bringup_allowed: false
-completed_at: null
-commit_sha: null
+completed_at: 2026-12-15T18:51:13Z
+commit_sha: a3e70f3402a13c7c2cb526675d53ce219120ed54
 ---
 
 # Order `ASTRA-003` — Glass Beaker Bong AAA Comic Polish (3/4 Perspective, Bold Ink Weight & Gouache Glass Body)
@@ -70,11 +70,11 @@ Keep the exact output file paths and channel contract in `assets/processed/bong/
 
 ## 3. Acceptance Checklist
 
-- [ ] `scripts/blender_bong_and_gobos.py` & `scripts/pack_glass.py` updated to 3/4 elevated perspective (~16–18° pitch), thick borosilicate geometry (inner walls, submerged downstem, ice-pinch, curved meniscus, open elliptical mouthpiece & cone bowl), bold Mignola/Hewlett Freestyle ink weight, gouache glass highlights + base contact shadow, and curved elliptical masks.
-- [ ] Re-run bong build & update `assets/processed/bong/*` and `assets/processed/MANIFEST.json`.
-- [ ] Multi-backdrop halo QA (`#555555`, `#FF7A28`, `#0A0F1F`) passes with zero halo failures.
-- [ ] `docs/qa/bong_polish_compare.png` generated and visually verified to match the Key Art bong's perspective, ink weight, and comic readability.
-- [ ] Updated `orders/astra/ASTRA-003.md` frontmatter (`status: DONE`), `orders/INDEX.md`, and `orders/orders.json` on completion.
+- [x] `scripts/blender_bong_and_gobos.py` & `scripts/pack_glass.py` updated to 3/4 elevated perspective (~16–18° pitch), thick borosilicate geometry (inner walls, submerged downstem, ice-pinch, curved meniscus, open elliptical mouthpiece & cone bowl), bold Mignola/Hewlett Freestyle ink weight, gouache glass highlights + base contact shadow, and curved elliptical masks.
+- [x] Re-run bong build & update `assets/processed/bong/*` and `assets/processed/MANIFEST.json`.
+- [x] Multi-backdrop halo QA (`#555555`, `#FF7A28`, `#0A0F1F`) passes with zero halo failures.
+- [x] `docs/qa/bong_polish_compare.png` generated and visually verified to match the Key Art bong's perspective, ink weight, and comic readability.
+- [x] Updated `orders/astra/ASTRA-003.md` frontmatter (`status: DONE`), `orders/INDEX.md`, and `orders/orders.json` on completion.
 
 ---
 
@@ -84,10 +84,14 @@ Keep the exact output file paths and channel contract in `assets/processed/bong/
 
 ---
 
-## Completion Receipt *(Fill in when marking `DONE`)*
+## Completion Receipt
 
-- **Completed At (UTC):**
-- **Commit SHA / Branch:**
-- **Camera Pitch / Freestyle Stroke Weight Summary:**
-- **Halo & Visual Compare Summary (`docs/qa/bong_polish_compare.png`):**
-- **Notes for Fable 5.2 (`FABLE-002`):**
+- Completed at `2026-12-15T18:51:13Z` on `main` in [`a3e70f3402a13c7c2cb526675d53ce219120ed54`](https://github.com/Magpie231/jarrah-haze/commit/a3e70f3402a13c7c2cb526675d53ce219120ed54).
+- The Blender render uses a 62 mm perspective camera pitched down 17°. The 552 × 1054 passes retain the contract crop and anchors. Freestyle calligraphy and Perlin noise vary the 9–11 px contour and 4–6 px detail strokes at 4K. Median measured neck widths were 10 px and 4.5 px.
+- Reviewed the [400% comparison](../../docs/qa/bong_polish_compare.png) against the key art and adjacent ashtray. The open rings, submerged stem, curved surface and pale wall streaks remain distinct against the couch and table. The contact shadow sits under the base.
+- Zero halo failures across `#555555`, `#FF7A28` and `#0A0F1F` at full, half and quarter size. The glass edge matched the nearest fully covered pigment. A deliberately darkened edge failed the check as expected.
+- Repeat production builds yielded identical glass and proof checksums. The synthetic build passed, and `scripts/verify_wave2.py` verified all 134 manifest entries. The existing Plasma packer loaded the processed glass and bubbles in an isolated output directory.
+
+### Handoff to FABLE-002
+
+Use inverted ink coverage for the unlit strokes and retain the contact shadow in the premultiplied albedo. In the source masks, R is glass thickness, G includes the projected meniscus, B excludes the water and A follows the bowl aperture. The [metadata](../../assets/processed/bong/bong_meta.json) records the camera and channel layout. Shader integration, the ember seam and live 4K captures remain with [FABLE-002](../fable/FABLE-002.md).

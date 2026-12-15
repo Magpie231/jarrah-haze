@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repo": "Magpie231/jarrah-haze",
   "contract_file": "CONTRACT.md",
-  "updated_at": "2026-12-15T18:11:38Z",
+  "updated_at": "2026-12-15T18:18:36Z",
   "wave_1_raw_art_delivered": true,
   "wave_2_assigned_to": "astra",
   "anchors_locked": true,
@@ -40,15 +40,17 @@
     {
       "order_id": "FABLE-001",
       "agent": "fable",
-      "status": "OPEN",
+      "status": "DONE",
       "priority": "P0",
       "version": 2,
-      "updated_at": "2026-12-15T17:25:00Z",
+      "updated_at": "2026-12-15T18:18:36Z",
       "file": "orders/fable/FABLE-001.md",
       "depends_on": [],
       "parallel_bringup_allowed": true,
       "parallel_bringup_flag": "--dev-placeholders",
-      "summary": "v2: CONTRACT.md §3 anchors locked. Build Plasma 6 qsb compositor, 2D Navier-Stokes solver, KWin 6 NDJSON bridge, click-through layer-shell SDF wisp overlay, Audacious-only PipeWire FFT daemon, snap-stage.sh, and install.sh --rollback."
+      "summary": "v2: CONTRACT.md §3 anchors locked. Build Plasma 6 qsb compositor, 2D Navier-Stokes solver, KWin 6 NDJSON bridge, click-through layer-shell SDF wisp overlay, Audacious-only PipeWire FFT daemon, snap-stage.sh, and install.sh --rollback.",
+      "completed_at": "2026-12-15T18:18:36Z",
+      "commit_sha": "13fcf921884eca729022605be53c5d9e9d830077"
     }
   ]
 }

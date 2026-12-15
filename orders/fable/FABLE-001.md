@@ -1,15 +1,15 @@
 ---
 order_id: FABLE-001
 agent: fable
-status: OPEN
+status: DONE
 priority: P0
 version: 2
 issued_at: 2026-12-15T17:12:00Z
-updated_at: 2026-12-15T17:25:00Z
+updated_at: 2026-12-15T18:18:36Z
 contract_ref: CONTRACT.md
 parallel_bringup_allowed: true
-completed_at: null
-commit_sha: null
+completed_at: 2026-12-15T18:18:36Z
+commit_sha: 13fcf921884eca729022605be53c5d9e9d830077
 ---
 
 # Order `FABLE-001` — Plasma 6 `qsb` Compositor, 2D Navier-Stokes Solver, KWin 6 Bridge, Click-Through `layer-shell` Wisp Overlay & Audacious FFT Daemon
@@ -96,13 +96,13 @@ Compile every shader via the native Debian `forky/sid` Qt 6 `qsb` binary with ze
 
 ## 4. Acceptance Checklist
 
-- [ ] All `shaders/*.frag|*.vert` compile cleanly via `qsb` with zero errors.
-- [ ] `tools/snap-stage.sh` generates and validates all 6 native `3840x2160` PNGs (`dawn`, `noon`, `golden_hour`, `night`, `mid_rip`, `high_bass`).
-- [ ] KWin 6 NDJSON bridge schema matches `CONTRACT.md` §5.3.2 verbatim (verified with unit/mock test).
-- [ ] `layer-shell` overlay builds cleanly, sets empty input region, and passes SDF interior `alpha == 0.0` verification.
-- [ ] Audacious-only FFT daemon ignores non-Audacious streams, decays to `0.0` within `250 ms` on pause/stop, and supports `--synthetic-beat`.
-- [ ] `tools/install.sh` passes dry-run / idempotency check and `--rollback` cleanly restores baseline / `BreezeDark`.
-- [ ] Updated `orders/fable/FABLE-001.md` frontmatter, `orders/INDEX.md`, and `orders/orders.json` on completion.
+- [x] All `shaders/*.frag|*.vert` compile cleanly via `qsb` with zero errors.
+- [x] `tools/snap-stage.sh` generates and validates all 6 native `3840x2160` PNGs (`dawn`, `noon`, `golden_hour`, `night`, `mid_rip`, `high_bass`).
+- [x] KWin 6 NDJSON bridge schema matches `CONTRACT.md` §5.3.2 verbatim (verified with unit/mock test).
+- [x] `layer-shell` overlay builds cleanly, sets empty input region, and passes SDF interior `alpha == 0.0` verification.
+- [x] Audacious-only FFT daemon ignores non-Audacious streams, decays to `0.0` within `250 ms` on pause/stop, and supports `--synthetic-beat`.
+- [x] `tools/install.sh` passes dry-run / idempotency check and `--rollback` cleanly restores baseline / `BreezeDark`.
+- [x] Updated `orders/fable/FABLE-001.md` frontmatter, `orders/INDEX.md`, and `orders/orders.json` on completion.
 
 ---
 
@@ -113,10 +113,27 @@ Compile every shader via the native Debian `forky/sid` Qt 6 `qsb` binary with ze
 
 ---
 
-## Completion Receipt *(Fill in when marking `DONE`)*
+## Completion Receipt
 
-- **Completed At (UTC):**
-- **Commit SHA / Branch:**
+- **Completed At (UTC):** 2026-12-15T18:18:36Z
+- **Commit SHA / Branch:** [13fcf92](https://github.com/Magpie231/jarrah-haze/commit/13fcf921884eca729022605be53c5d9e9d830077) on `main`.
 - **Built Components & Shader Timings:**
-- **`tools/snap-stage.sh` Verification Summary:**
-- **Open Blockers / Notes for Lead & Astra 6.3:**
+  - `shaders/`: 20 sources, 20 compiled by `shaders/build.sh` with 0 `qsb` errors or warnings (any `qsb` output fails the build).
+  - `plasma/org.magpie231.jarrahhaze`: wallpaper plugin. `contents/ui/cues.js` is the single `CUES(timeOfDay, t, fft)`; the live wallpaper (`main.qml`) and the headless harness (`plasma/tools/snap.qml`) both call it. The solver is a 480x270 RGBA16F staggered-grid Navier-Stokes with windows as obstacles. `plasma/tools/pack-assets.py` binds all 31 runtime inputs to Astra's processed files (0 placeholders, 0 absent after Wave 2).
+  - Frame time: about 1.3 to 1.7 ms per frame for the full 4K pipeline, estimated offscreen (`snap-stage.sh --bench`, the difference between a 60-tick and a 240-tick run). This is not a measurement on the live 120 Hz display.
+  - `kwin/`: `jarrah-haze-bridge` script and `jarrah-haze-kwin-relay`. `kwin/test_bridge.py` passes: output and script keys match the §5.3.2 example key for key, 16-window cap, clamps, 60 NDJSON frames per second on the socket. Live on KWin 6.7 it reported the real `DP-1` windows.
+  - `overlay/`: C `zwlr_layer_shell_v1` client, OVERLAY layer, exclusive zone -1, empty input region. `make selftest` passes: 36,444,384 interior pixels checked over 4 layouts, 0 with any non-zero channel; 0 non-zero pixels beyond the 96 px halo.
+  - `audio/`: `jarrah-haze-audio`. `audio/test_audio.py` passes: only the `audacious` binary's `Stream/Output/Audio` node is selected, full scale to exactly 0.0 in 250 ms, `--synthetic-beat` at 121 frames per second. Live, with Audacious, Firefox and Discord all playing, it captured the Audacious node only.
+  - `tools/install.sh`: `--dry-run`, a real install, a second run (0 changes, baseline backup kept), and a real `--rollback` were all run on the target machine. Rollback restored the three previous wallpapers and left no files, units or `kwinrc` keys behind. The machine is currently rolled back; `tools/install.sh` applies it.
+- **`tools/snap-stage.sh` Verification Summary:** PASS. All six states (`dawn`, `noon`, `golden_hour`, `night`, `mid_rip`, `high_bass`) render at native 3840x2160, are non-blank (luminance std 0.106 to 0.190), and the four time-of-day states are pairwise distinct (mean luminance 0.454 / 0.401 / 0.469 / 0.232). The state cues are asserted from the capture logs: stars at `night`, exhale, milk and ember at `mid_rip`, speaker level at `high_bass`.
+- **Open Blockers / Notes for Lead & Astra 6.3:** No blockers. Not yet checked on the live desktop:
+  - The fullscreen pause and the overlay's sleep and wake transitions (no fullscreen window was opened during the live test).
+  - Window-drag wakes, speaker cones under real bass, and the two side screens by eye (they were covered by windows in the live screenshot; headless side captures render correctly).
+  - Live frame pacing at 120 Hz and long-run stability. The live install ran for about five minutes.
+  - Notes for the lead:
+    - On the target machine the side connectors are the reverse of `CONTRACT.md` (`HDMI-A-1` is the 1920x1080 landscape, `DP-2` the 1080x1920 portrait). The wallpaper chooses the hero by width and the side plate by orientation, never by connector name.
+    - The wallpaper surface is 8-bit SDR; the HDR sky LUT is tone-mapped in `final_grade.frag`. True HDR output is not implemented.
+    - Three units are installed (the order's list); §5.3.6 names two and omits `jarrah-haze-kwin-relay.service`.
+    - Because QML and KWin scripts have no sockets, each daemon also mirrors its NDJSON line as a D-Bus signal (`org.magpie231.JarrahHaze.KWin` / `.Audio`, `Frame(s)`).
+    - Compiled `.qsb` files and packed textures are git-ignored; `tools/install.sh` and `tools/snap-stage.sh` build them.
+    - Assets are bound by contract path, not through `MANIFEST.json`.

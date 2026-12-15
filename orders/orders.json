@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repo": "Magpie231/jarrah-haze",
   "contract_file": "CONTRACT.md",
-  "updated_at": "2026-12-15T17:28:00Z",
+  "updated_at": "2026-12-15T17:58:01Z",
   "wave_1_raw_art_delivered": true,
   "wave_2_assigned_to": "astra",
   "anchors_locked": true,
@@ -10,15 +10,17 @@
     {
       "order_id": "ASTRA-001",
       "agent": "astra",
-      "status": "OPEN",
+      "status": "DONE",
       "priority": "P0",
       "version": 2,
-      "updated_at": "2026-12-15T17:25:00Z",
+      "updated_at": "2026-12-15T17:58:01Z",
       "file": "orders/astra/ASTRA-001.md",
       "depends_on": [],
       "parallel_bringup_allowed": true,
       "parallel_bringup_flag": "--wave1-production",
-      "summary": "v2: Wave 1 raw art (key art + 8 core plates) delivered & CONTRACT.md §3 anchors locked. Run full production offline tech-art, Blender beaker bong, 33.5S Hosek-Wilkie LUT, fluid calibration, and multi-backdrop/wf-recorder QA pipeline."
+      "summary": "v2: Wave 1 raw art (key art + 8 core plates) delivered & CONTRACT.md §3 anchors locked. Run full production offline tech-art, Blender beaker bong, 33.5S Hosek-Wilkie LUT, fluid calibration, and multi-backdrop/wf-recorder QA pipeline.",
+      "completed_at": "2026-12-15T17:58:01Z",
+      "commit_sha": "84a3c8f6cc097f32b61209a427ba7a48122759cf"
     },
     {
       "order_id": "ASTRA-002",

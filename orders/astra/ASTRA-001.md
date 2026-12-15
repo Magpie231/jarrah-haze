@@ -1,15 +1,15 @@
 ---
 order_id: ASTRA-001
 agent: astra
-status: OPEN
+status: DONE
 priority: P0
 version: 2
 issued_at: 2026-12-15T17:12:00Z
-updated_at: 2026-12-15T17:25:00Z
+updated_at: 2026-12-15T17:58:01Z
 contract_ref: CONTRACT.md
 parallel_bringup_allowed: true
-completed_at: null
-commit_sha: null
+completed_at: 2026-12-15T17:58:01Z
+commit_sha: 84a3c8f6cc097f32b61209a427ba7a48122759cf
 ---
 
 # Order `ASTRA-001` — Offline Tech-Art, Blender, Color Science, Fluid Calibration & Visual QA Pipeline
@@ -91,15 +91,15 @@ Headless execution: `blender --background --python scripts/blender_bong_and_gobo
 
 ## 4. Acceptance Checklist
 
-- [ ] `scripts/build_all.py --synthetic-test` exits `0` and passes every automated assertion.
-- [ ] Ink-crater automated check passes (no Sobel/normal outline artifacts on `ink_mask`).
-- [ ] TAM strict nesting invariant passes (`L5 <= L4 <= L3 <= L2 <= L1 <= L0`).
-- [ ] Spectral curl noise divergence `< 1e-4` and toroidal seam error `== 0`.
-- [ ] Offline Navier-Stokes 1,000-step stability test passes with zero NaNs and writes `assets/processed/fluid/fluid_calibration.json`.
-- [ ] Plate-independent assets written cleanly to `assets/processed/` and indexed in `assets/processed/MANIFEST.json`.
-- [ ] `tools/qa_contact_sheets.py` generates multi-backdrop `#555555` / `#FF7A28` / `#0A0F1F` contact sheets with zero halo assertion failures.
-- [ ] `tools/qa_wf_audit.py` runs cleanly with `--help` and self-test mode.
-- [ ] Updated `orders/astra/ASTRA-001.md` frontmatter, `orders/INDEX.md`, and `orders/orders.json` on completion.
+- [x] `scripts/build_all.py --synthetic-test` exits `0` and passes every automated assertion.
+- [x] Ink-crater automated check passes (no Sobel/normal outline artifacts on `ink_mask`).
+- [x] TAM strict nesting invariant passes (`L5 <= L4 <= L3 <= L2 <= L1 <= L0`).
+- [x] Spectral curl noise divergence `< 1e-4` and toroidal seam error `== 0`.
+- [x] Offline Navier-Stokes 1,000-step stability test passes with zero NaNs and writes `assets/processed/fluid/fluid_calibration.json`.
+- [x] Plate-independent assets written cleanly to `assets/processed/` and indexed in `assets/processed/MANIFEST.json`.
+- [x] `tools/qa_contact_sheets.py` generates multi-backdrop `#555555` / `#FF7A28` / `#0A0F1F` contact sheets with zero halo assertion failures.
+- [x] `tools/qa_wf_audit.py` runs cleanly with `--help` and self-test mode.
+- [x] Updated `orders/astra/ASTRA-001.md` frontmatter, `orders/INDEX.md`, and `orders/orders.json` on completion.
 
 ---
 
@@ -110,10 +110,11 @@ Headless execution: `blender --background --python scripts/blender_bong_and_gobo
 
 ---
 
-## Completion Receipt *(Fill in when marking `DONE`)*
+## Completion Receipt
 
-- **Completed At (UTC):**
-- **Commit SHA / Branch:**
-- **Production Assets Generated:**
-- **Synthetic-Test Verification Summary:**
-- **Open Blockers / Notes for Lead & Fable 5.2:**
+- Completed 2026-12-15T17:58:01Z on `main` in [84a3c8f](https://github.com/Magpie231/jarrah-haze/commit/84a3c8f6cc097f32b61209a427ba7a48122759cf).
+- [67 indexed outputs](../../assets/processed/MANIFEST.json) include five 4K maps per Wave 1 plate, nested hatching, print stock, Blender glass passes and bubble atlas, canopy shadows, hourly solar data, bidirectional idle/exhale flow, speaker map, curl noise and fluid calibration.
+- The isolated synthetic suite and two consecutive production builds exited 0. Both production manifests matched byte for byte. All eight plates passed the ink-gradient check (maximum 0.00671 against a 0.025 limit). [Eight halo sheets](../../docs/qa/) cover 449,209 boundary pixels on three backgrounds with at most one code value of rounding error.
+- All six tonal maps passed nesting. The 480×270 solver remained finite through 1,000 steps at 1/120 s. Curl divergence peaked at 5.55 × 10⁻¹⁷ with zero seam error.
+- The recorder CLI help and self-test passed, including rejection of a changed text pixel and 33.33 ms delay. Live DP-1 and Audacious measurements remain part of M4.
+- No Wave 1 blockers. [Decoder and build notes](../../scripts/README.md) cover channel layouts and playback. ASTRA-002 owns the remaining assets.

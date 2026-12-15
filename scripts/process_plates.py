@@ -38,7 +38,16 @@ SECONDARY = [
     "side_dp2_1080p",
     "side_hdmi_portrait",
 ]
-WILD = ["roo", "fairywren", "cockatoo", "bobtail", "sugarglider", "frogmouth", "moths"]
+WILD = {
+    "roo": (7, "day"),
+    "fairywren": (10, "day"),
+    "cockatoo": (5, "day"),
+    "bobtail": (4, "day"),
+    "sugarglider": (5, "night"),
+    "frogmouth": (2, "night"),
+    "moths": (14, "night"),
+}
+SIDE = {"side_dp2_1080p": (1920, 1080), "side_hdmi_portrait": (1080, 1920)}
 
 
 def disk(n):
@@ -53,7 +62,7 @@ def matte(rgb, name):
     seed = (mx > (4 if name.startswith("magpie") else 7)).astype(np.uint8)
     _n, labels, stats, _ = cv.connectedComponentsWithStats(seed)
     seed = (stats[labels, cv.CC_STAT_AREA] >= 8).astype(np.uint8) * seed
-    bird = name.startswith("magpie")
+    bird = name.startswith(("magpie", "wildlife_"))
     wall = cv.morphologyEx(seed, cv.MORPH_CLOSE, disk(5 if bird else 3))
     outside = np.pad(wall, 1)
     cv.floodFill(outside, None, (0, 0), 2, flags=4)
@@ -131,13 +140,22 @@ def sdf(solid):
 
 def process(name, rgb, size, session, group="plates"):
     target = OUT / group / name
-    mask = matte(rgb, name)
-    ink, z = geometry(rgb, mask, session)
+    # Each wildlife cel has an independent matte, depth range and distance
+    # field. Neighbouring silhouettes must never affect a frame's normals.
+    count = 4 if group == "wildlife" else 1
+    cells = np.split(rgb, count, axis=1)
+    masks = [matte(cell, name) for cell in cells]
+    mask = np.hstack(masks)
+    geometry_maps = [geometry(cell, m, session) for cell, m in zip(cells, masks)]
+    ink, z = (np.hstack(parts) for parts in zip(*geometry_maps))
 
     def resize(arr):
         return cv.resize(arr, size, interpolation=cv.INTER_LANCZOS4)
 
     alpha = resize(mask)
+    if size == mask.shape[1::-1]:
+        # Native-resolution plates do not receive Lanczos reconstruction.
+        alpha = cv.GaussianBlur(alpha, (3, 3), 0.62)
     alpha[alpha < 8] = 0
     alpha[alpha > 247] = 255
     rgb = resize(rgb)
@@ -149,7 +167,10 @@ def process(name, rgb, size, session, group="plates"):
     z = np.clip(cv.resize(z, size, interpolation=cv.INTER_CUBIC), 0, 1)
     png(target / "depth.png", np.rint(z * 65535).astype(np.uint16))
     # Screen Y is downward. Depth increases towards the camera.
-    dy, dx = np.gradient(z)
+    dy, dx = (
+        np.hstack(parts)
+        for parts in zip(*(np.gradient(cell) for cell in np.split(z, count, axis=1)))
+    )
     slope = np.hypot(dx, dy)
     line = (ink > 127) & (alpha == 255)
     # A narrow crater creates a gradient spike relative to adjacent macro form.
@@ -159,7 +180,10 @@ def process(name, rgb, size, session, group="plates"):
     normals = np.stack([-dx * 24, dy * 24, np.ones_like(z)], axis=2)
     normals /= np.linalg.norm(normals, axis=2, keepdims=True)
     png(target / "normal.png", u8(0.5 + 0.5 * normals))
-    png(target / "sdf.png", sdf(alpha >= 128))
+    png(
+        target / "sdf.png",
+        np.hstack([sdf(cell >= 128) for cell in np.split(alpha, count, axis=1)]),
+    )
     print(name, size, "max ink gradient residual", spike, flush=True)
     return {
         "name": name,
@@ -197,13 +221,38 @@ def build(jobs, synthetic=False):
         image = cv.imread(str(path), cv.IMREAD_COLOR_RGB)
         check(image is not None, path)
         native = image.shape[1::-1]
-        if path.stem in CORE:
+        if path.stem in CORE or path.stem.startswith("magpie_"):
             check(native == (1344, 756), path)
+        if path.stem in SIDE:
+            check(native == SIDE[path.stem], path)
         group = path.parent.name
+        if group == "wildlife":
+            check(native == (2048, 512), path)
+            for i, cell in enumerate(np.split(image, 4, axis=1)):
+                y, x = np.nonzero(cell.max(axis=2) > 7)
+                check(
+                    len(y) > 1000
+                    and min(x.min(), y.min(), 511 - x.max(), 511 - y.max()) >= 16,
+                    f"{path.stem} frame {i}: missing sprite or unsafe margins",
+                )
         size = native if group == "wildlife" or path.stem.startswith("side_") else SIZE
         return process(path.stem, image, size, session, group)
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         results = list(pool.map(run, paths))
+    wildlife = {
+        "wildlife_" + name: {
+            "frame_count": 4,
+            "frame_w": 512,
+            "frame_h": 512,
+            "fps": fps,
+            "period": 4 / fps,
+            "schedule": schedule,
+        }
+        for name, (fps, schedule) in WILD.items()
+        if "wildlife_" + name in names
+    }
+    if wildlife:
+        write_json(OUT / "wildlife/wildlife_meta.json", wildlife)
     write_json(OUT / "plates/geometry_qa.json", results)
     return results

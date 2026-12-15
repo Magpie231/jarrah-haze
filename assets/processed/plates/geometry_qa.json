@@ -36,6 +36,15 @@
     "max_ink_gradient_residual": 0.00039479765109717846
   },
   {
+    "name": "magpie_blink",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 262216,
+    "max_ink_gradient_residual": 0.006710924208164215
+  },
+  {
     "name": "magpie_exhale",
     "size": [
       3840,
@@ -45,6 +54,15 @@
     "max_ink_gradient_residual": 0.006468832492828369
   },
   {
+    "name": "magpie_head_nod_down",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 260753,
+    "max_ink_gradient_residual": 0.006748873740434647
+  },
+  {
     "name": "magpie_idle_slouch",
     "size": [
       3840,
@@ -52,6 +70,15 @@
     ],
     "ink_pixels": 263041,
     "max_ink_gradient_residual": 0.006708573549985886
+  },
+  {
+    "name": "magpie_rip_inhale",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 315863,
+    "max_ink_gradient_residual": 0.004091445356607437
   },
   {
     "name": "mid_jarrah_clearing",
@@ -70,5 +97,86 @@
     ],
     "ink_pixels": 192358,
     "max_ink_gradient_residual": 0.004098670557141304
+  },
+  {
+    "name": "side_dp2_1080p",
+    "size": [
+      1920,
+      1080
+    ],
+    "ink_pixels": 250786,
+    "max_ink_gradient_residual": 0.013630390167236328
+  },
+  {
+    "name": "side_hdmi_portrait",
+    "size": [
+      1080,
+      1920
+    ],
+    "ink_pixels": 259752,
+    "max_ink_gradient_residual": 0.015350833535194397
+  },
+  {
+    "name": "wildlife_bobtail",
+    "size": [
+      2048,
+      512
+    ],
+    "ink_pixels": 65100,
+    "max_ink_gradient_residual": 0.021459028124809265
+  },
+  {
+    "name": "wildlife_cockatoo",
+    "size": [
+      2048,
+      512
+    ],
+    "ink_pixels": 73659,
+    "max_ink_gradient_residual": 0.023114018142223358
+  },
+  {
+    "name": "wildlife_fairywren",
+    "size": [
+      2048,
+      512
+    ],
+    "ink_pixels": 76623,
+    "max_ink_gradient_residual": 0.020188793540000916
+  },
+  {
+    "name": "wildlife_frogmouth",
+    "size": [
+      2048,
+      512
+    ],
+    "ink_pixels": 105152,
+    "max_ink_gradient_residual": 0.01993613690137863
+  },
+  {
+    "name": "wildlife_moths",
+    "size": [
+      2048,
+      512
+    ],
+    "ink_pixels": 70061,
+    "max_ink_gradient_residual": 0.013486012816429138
+  },
+  {
+    "name": "wildlife_roo",
+    "size": [
+      2048,
+      512
+    ],
+    "ink_pixels": 36838,
+    "max_ink_gradient_residual": 0.01689498871564865
+  },
+  {
+    "name": "wildlife_sugarglider",
+    "size": [
+      2048,
+      512
+    ],
+    "ink_pixels": 46208,
+    "max_ink_gradient_residual": 0.016485169529914856
   }
 ]

@@ -1,0 +1,22 @@
+{
+  "magpie_idle_slouch_to_magpie_head_nod_down.png": {
+    "residual_fraction": 0.08847
+  },
+  "magpie_head_nod_down_to_magpie_idle_slouch.png": {
+    "residual_fraction": 0.07368
+  },
+  "magpie_idle_slouch_to_magpie_rip_inhale.png": {
+    "residual_fraction": 0.37885,
+    "max_eye_bill_error_4k_px": 0.273
+  },
+  "magpie_rip_inhale_to_magpie_idle_slouch.png": {
+    "residual_fraction": 0.55027,
+    "max_eye_bill_error_4k_px": 0.3005
+  },
+  "magpie_idle_slouch_to_magpie_blink.png": {
+    "residual_fraction": 0.75507
+  },
+  "magpie_blink_to_magpie_idle_slouch.png": {
+    "residual_fraction": 0.601
+  }
+}

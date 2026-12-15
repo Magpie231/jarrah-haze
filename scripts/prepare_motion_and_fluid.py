@@ -7,6 +7,69 @@ import numpy as np
 from common import ANCHORS, OUT, SIZE, check, png, u8, write_json
 
 
+def inhale_head(a, b, flow, reverse):
+    """Resolve the large, rotating head separately from the independently moving wings.
+
+    Landmarks are the iris, bill tip and crown on the two registered raw cels.
+    The eye moves nearly 900 output pixels, outside DIS's local search range.
+    """
+    original = np.float32([[500, 251], [607, 259], [485, 216]])
+    reach = np.float32([[795, 358], [914, 431], [800, 308]])
+    before, after = (reach, original) if reverse else (original, reach)
+    scale = np.float32(SIZE) / [1344, 756]
+    transform = cv.getAffineTransform(
+        np.float32(before * scale), np.float32(after * scale)
+    )
+    outline = (
+        np.float32(
+            [
+                [424, 288],
+                [440, 212],
+                [518, 191],
+                [620, 239],
+                [620, 269],
+                [552, 286],
+                [533, 310],
+                [451, 308],
+            ]
+        )
+        * scale
+    )
+    if reverse:
+        outline = cv.transform(
+            outline[None],
+            cv.getAffineTransform(
+                np.float32(original * scale), np.float32(reach * scale)
+            ),
+        )[0]
+    # Feather into the body field below the nape and in the empty matte.
+    mask = np.zeros_like(a)
+    cv.fillPoly(mask, [np.rint(outline).astype(np.int32)], 255)
+    x, y, w, h = cv.boundingRect(mask)
+    roi = np.s_[y - 100 : y + h + 100, x - 100 : x + w + 100]
+    weight = cv.GaussianBlur(mask[roi], (0, 0), 20).astype(np.float32) / 255
+    yy, xx = np.mgrid[roi].astype(np.float32)
+    grid = np.dstack([xx, yy])
+    mapped = cv.transform(grid, transform)
+    aligned = cv.remap(b, mapped, None, cv.INTER_LINEAR)
+    delta = cv.DISOpticalFlow_create(cv.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(
+        a[roi].copy(), aligned, None
+    )
+    # Suppress matches to the occluding wing outside the facial features.
+    delta *= np.minimum(1, 24 / np.maximum(np.linalg.norm(delta, axis=2), 1))[..., None]
+    # Keep the registered features fixed while allowing local ink variation
+    # in the spaces between them. This also protects the narrow tip.
+    for px, py in before * scale:
+        influence = np.exp(-((xx - px) ** 2 + (yy - py) ** 2) / (2 * 36**2)).astype(
+            np.float32
+        )
+        delta *= (1 - influence)[..., None]
+        weight += influence * (1 - weight)
+    corrected = cv.transform(grid + delta, transform) - grid
+    flow[roi] += weight[..., None] * (corrected - flow[roi])
+    return flow
+
+
 def flows():
     out = OUT / "motion"
     idle = "magpie_idle_slouch"
@@ -27,6 +90,8 @@ def flows():
             flow = cv.DISOpticalFlow_create(cv.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(
                 a, b, None
             )
+            if suffix == "rip_inhale":
+                flow = inhale_head(a, b, flow, src == pose)
             check(
                 np.isfinite(flow).all() and np.any(flow), f"Invalid flow {src}->{dst}"
             )

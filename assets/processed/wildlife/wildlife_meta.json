@@ -1,0 +1,58 @@
+{
+  "wildlife_roo": {
+    "frame_count": 4,
+    "frame_w": 512,
+    "frame_h": 512,
+    "fps": 7,
+    "period": 0.5714285714285714,
+    "schedule": "day"
+  },
+  "wildlife_fairywren": {
+    "frame_count": 4,
+    "frame_w": 512,
+    "frame_h": 512,
+    "fps": 10,
+    "period": 0.4,
+    "schedule": "day"
+  },
+  "wildlife_cockatoo": {
+    "frame_count": 4,
+    "frame_w": 512,
+    "frame_h": 512,
+    "fps": 5,
+    "period": 0.8,
+    "schedule": "day"
+  },
+  "wildlife_bobtail": {
+    "frame_count": 4,
+    "frame_w": 512,
+    "frame_h": 512,
+    "fps": 4,
+    "period": 1.0,
+    "schedule": "day"
+  },
+  "wildlife_sugarglider": {
+    "frame_count": 4,
+    "frame_w": 512,
+    "frame_h": 512,
+    "fps": 5,
+    "period": 0.8,
+    "schedule": "night"
+  },
+  "wildlife_frogmouth": {
+    "frame_count": 4,
+    "frame_w": 512,
+    "frame_h": 512,
+    "fps": 2,
+    "period": 2.0,
+    "schedule": "night"
+  },
+  "wildlife_moths": {
+    "frame_count": 4,
+    "frame_w": 512,
+    "frame_h": 512,
+    "fps": 14,
+    "period": 0.2857142857142857,
+    "schedule": "night"
+  }
+}

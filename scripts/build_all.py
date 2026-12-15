@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ASTRA-001. Synthetic runs are isolated from production outputs."""
+"""Build the offline assets. Synthetic runs are isolated from production outputs."""
 
 import argparse
 import os
@@ -15,8 +15,17 @@ def main():
     parser.add_argument("--stage", choices=stages)
     parser.add_argument("--synthetic-test", action="store_true")
     parser.add_argument("--wave1-production", action="store_true", help="default build")
+    parser.add_argument(
+        "--wave2-handoff",
+        action="store_true",
+        help="Require a complete build and verify all Wave 2 outputs",
+    )
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
+    if args.wave2_handoff and (
+        args.stage or args.synthetic_test or args.wave1_production
+    ):
+        parser.error("--wave2-handoff requires a full production run")
     if args.jobs < 1 or (args.synthetic_test and args.wave1_production):
         parser.error("Choose a valid job count and one build mode")
     with tempfile.TemporaryDirectory(prefix="jarrah-") as tmp:
@@ -44,6 +53,7 @@ def build(args, stages):
         run(
             "blender",
             "--background",
+            "-noaudio",
             "--factory-startup",
             "--python-use-system-env",
             "-t",
@@ -162,6 +172,10 @@ def build(args, stages):
     for stage in [args.stage] if args.stage else stages:
         print("Running", stage, flush=True)
         tasks[stage]()
+    if args.wave2_handoff:
+        from verify_wave2 import verify
+
+        verify()
     print(
         "Synthetic checks passed" if args.synthetic_test else "Production build passed",
         flush=True,

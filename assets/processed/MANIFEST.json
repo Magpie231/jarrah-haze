@@ -64,18 +64,48 @@
     },
     {
       "path": "motion/flow_meta.json",
-      "sha256": "a89a56425fe919acb253bcedf5f5a0a624f044de70593bd8b19479352633c8c3",
-      "bytes": 250
+      "sha256": "8950b7eeff70687b4775ac3d43b32f4e5a6b7f4f55bf6aebc4a9127816a37ee8",
+      "bytes": 553
+    },
+    {
+      "path": "motion/magpie_blink_to_magpie_idle_slouch.png",
+      "sha256": "2ba0688c212c04332d9af43189d742a7258f25393084c9952d0ab4d7308f0ed3",
+      "bytes": 116921
     },
     {
       "path": "motion/magpie_exhale_to_magpie_idle_slouch.png",
-      "sha256": "86f6095c2c3f4db4f2bb6bdaf1526b2bffec763093f5ef3600e43d5d5905a858",
-      "bytes": 3644671
+      "sha256": "79a4f0a2e82f7105f41588b1766fd245865d8627d5e20aaaf08469e43487560e",
+      "bytes": 1347003
+    },
+    {
+      "path": "motion/magpie_head_nod_down_to_magpie_idle_slouch.png",
+      "sha256": "3647dbc78bfd921a256e80f552d2ec227f127c7623cdfa9dd5cede772c432d76",
+      "bytes": 1345682
+    },
+    {
+      "path": "motion/magpie_idle_slouch_to_magpie_blink.png",
+      "sha256": "52d68d11b5878d19c836503dafec17d57645b3e0a7aa411efcf29e89bdf820aa",
+      "bytes": 101589
     },
     {
       "path": "motion/magpie_idle_slouch_to_magpie_exhale.png",
-      "sha256": "38c18287c7f89307dfe3551bedff4884accc2c963af82187f7a032cf9605af60",
-      "bytes": 3827846
+      "sha256": "7aec14ce0640974858802fb8bf626e759c78985a67bbb0cee5c674f02b31eec3",
+      "bytes": 1424155
+    },
+    {
+      "path": "motion/magpie_idle_slouch_to_magpie_head_nod_down.png",
+      "sha256": "99d43ad7412a74c5e4e42e00fbd47b4aa4717b771fa5496f8a49cff08d6a89b5",
+      "bytes": 1250868
+    },
+    {
+      "path": "motion/magpie_idle_slouch_to_magpie_rip_inhale.png",
+      "sha256": "01ec089feefcb964debef8844f63537dc10c72248b2e93642e5acbaf58b6489b",
+      "bytes": 5543664
+    },
+    {
+      "path": "motion/magpie_rip_inhale_to_magpie_idle_slouch.png",
+      "sha256": "510923fbf85936cd07139f0ca58e5addd72ec9957a52cbf0479c251f33249414",
+      "bytes": 5660949
     },
     {
       "path": "plates/bg_scarp_ridge/albedo_pm.png",
@@ -154,8 +184,8 @@
     },
     {
       "path": "plates/geometry_qa.json",
-      "sha256": "b4805b669c9eb35b5fadfa89ad84eb452ef65c7708782dec7f3423effdad4fdc",
-      "bytes": 1322
+      "sha256": "b4692902e2f5544768e4653acab5518ece162b73c6188de41551dd0f4d992f8a",
+      "bytes": 3291
     },
     {
       "path": "plates/ground_laterite_balga/albedo_pm.png",
@@ -183,6 +213,31 @@
       "bytes": 470218
     },
     {
+      "path": "plates/magpie_blink/albedo_pm.png",
+      "sha256": "ad531790f46cdc99c2fb7c6725044c88860aae4d49f66cf3017fe1f6dcc64564",
+      "bytes": 1182214
+    },
+    {
+      "path": "plates/magpie_blink/depth.png",
+      "sha256": "b699ae339177572326e783bd476776b4d55381e01a1829cbb1cc359adc2dd9fa",
+      "bytes": 4048138
+    },
+    {
+      "path": "plates/magpie_blink/ink_mask.png",
+      "sha256": "f4bfaca699d1f172e0033381939bd9b41241a05a89d99c838520b9be182c68a1",
+      "bytes": 457297
+    },
+    {
+      "path": "plates/magpie_blink/normal.png",
+      "sha256": "5ea876a75fa1625a3c8bd7d80ada485aaea8bb1e3ac6d58d33dab2856e8b4b2a",
+      "bytes": 462220
+    },
+    {
+      "path": "plates/magpie_blink/sdf.png",
+      "sha256": "e4a2e2bf4755c5c1b6051d6c3e7e06a49d4d34c6366a7da04664023e1df8e924",
+      "bytes": 760110
+    },
+    {
       "path": "plates/magpie_exhale/albedo_pm.png",
       "sha256": "a9eb86ca9c6e222e97ec62c209a29c1908e6be08b091f48952a3aab11de00d35",
       "bytes": 1198407
@@ -208,6 +263,31 @@
       "bytes": 750477
     },
     {
+      "path": "plates/magpie_head_nod_down/albedo_pm.png",
+      "sha256": "15988307a153fcf23134cf4151ad5fce1dfe601de2f2088f95c77bf187bb609a",
+      "bytes": 1178796
+    },
+    {
+      "path": "plates/magpie_head_nod_down/depth.png",
+      "sha256": "39b27075361050e171cbee0e95d3043f5eb6da08a2ed477834fac0d95b36a2d7",
+      "bytes": 3899570
+    },
+    {
+      "path": "plates/magpie_head_nod_down/ink_mask.png",
+      "sha256": "8c75c3b52679efb7b084151eb24c131e29847d76b3cfe22a4aaecd9bbf204d7e",
+      "bytes": 454711
+    },
+    {
+      "path": "plates/magpie_head_nod_down/normal.png",
+      "sha256": "cb916f9cbb3d4f692b40cd3c7eb06c4867a3e1e820b848c75ac1e0ed4f70d181",
+      "bytes": 467619
+    },
+    {
+      "path": "plates/magpie_head_nod_down/sdf.png",
+      "sha256": "a4a7932657b3502da93d5d6818a6d6ced6c45d039c122455df7474f12edd892d",
+      "bytes": 758757
+    },
+    {
       "path": "plates/magpie_idle_slouch/albedo_pm.png",
       "sha256": "b2c12b57e4e7fcdb235b6d3bddce21ce31987f2de82b06781481b6a2c1235b6b",
       "bytes": 1185203
@@ -231,6 +311,31 @@
       "path": "plates/magpie_idle_slouch/sdf.png",
       "sha256": "e4a2e2bf4755c5c1b6051d6c3e7e06a49d4d34c6366a7da04664023e1df8e924",
       "bytes": 760110
+    },
+    {
+      "path": "plates/magpie_rip_inhale/albedo_pm.png",
+      "sha256": "3ec5230adec934499ac425c74e4a22eb76540825a3819c450e28b7e3ed99226d",
+      "bytes": 1271610
+    },
+    {
+      "path": "plates/magpie_rip_inhale/depth.png",
+      "sha256": "08c45d5cd22bb5f6cbec95562dfc1bd40fd1b12867a1408cac6752055b232fe1",
+      "bytes": 3269388
+    },
+    {
+      "path": "plates/magpie_rip_inhale/ink_mask.png",
+      "sha256": "59ad7e89dcc34a6bdeca8ae6f364765c2ff8dac88285d9be598a016b2d9e6823",
+      "bytes": 480469
+    },
+    {
+      "path": "plates/magpie_rip_inhale/normal.png",
+      "sha256": "186324d96ea4b516c91c53893889c5302e968fdfe719dd754eb6c4a623a5b752",
+      "bytes": 379238
+    },
+    {
+      "path": "plates/magpie_rip_inhale/sdf.png",
+      "sha256": "56d62508254f9d70324c1650ae18c4e6a474d7ec9e6cfa82810367d7dfa7edac",
+      "bytes": 642842
     },
     {
       "path": "plates/mid_jarrah_clearing/albedo_pm.png",
@@ -281,6 +386,56 @@
       "path": "plates/sesh_table/sdf.png",
       "sha256": "17aaeb5213a6d1c2c10c0a3021eedd50a51b00da45e1d3e65b688f701365d9b8",
       "bytes": 437744
+    },
+    {
+      "path": "plates/side_dp2_1080p/albedo_pm.png",
+      "sha256": "95a24f18aa0c973883ae925affd3924491494a90232cd1edadadd6047ba96843",
+      "bytes": 2400791
+    },
+    {
+      "path": "plates/side_dp2_1080p/depth.png",
+      "sha256": "e20d4b11e2c7ed0575e50b52075129ea70636392785b99fbb2e1e2794f95390e",
+      "bytes": 1637350
+    },
+    {
+      "path": "plates/side_dp2_1080p/ink_mask.png",
+      "sha256": "68f7a49012cf03a745fb39af168ee7b4d48cc836b4eda4e29e85ea7f3d117bdf",
+      "bytes": 166348
+    },
+    {
+      "path": "plates/side_dp2_1080p/normal.png",
+      "sha256": "f34a20a3ca2e113ed65ba14470b30bdfb21ea9ede3246ce47b17ed3d06e58e2b",
+      "bytes": 773544
+    },
+    {
+      "path": "plates/side_dp2_1080p/sdf.png",
+      "sha256": "41b8b93a554f5435477114d23a078a06e717d40cbb4c76bb5e00960ff68fb791",
+      "bytes": 913853
+    },
+    {
+      "path": "plates/side_hdmi_portrait/albedo_pm.png",
+      "sha256": "7a4d801ae00e0ff1630dd9dc8d77702c35987c01cab5594f4055708bea44f2e8",
+      "bytes": 2478190
+    },
+    {
+      "path": "plates/side_hdmi_portrait/depth.png",
+      "sha256": "c369ade379b55d20d75e0a2f250f9ebe3b307a6c2bb6a35996ed86059f54473d",
+      "bytes": 1539755
+    },
+    {
+      "path": "plates/side_hdmi_portrait/ink_mask.png",
+      "sha256": "049135368e737311c3590d64585e8b2cd3fc91f2cdd7956e7322a26e7bd9fc7b",
+      "bytes": 173659
+    },
+    {
+      "path": "plates/side_hdmi_portrait/normal.png",
+      "sha256": "9cb30fe35f5bd8f7119e1f9205f236e7168fc1dc5d6a7092f7a99ddb4b1ef154",
+      "bytes": 694117
+    },
+    {
+      "path": "plates/side_hdmi_portrait/sdf.png",
+      "sha256": "f537a9a9b5c9a4f3f352a7cee55d085551c639ca3e5186fe60eaa373dcb9f6d1",
+      "bytes": 842552
     },
     {
       "path": "speakers/speaker_excursion_map.png",
@@ -336,6 +491,186 @@
       "path": "textures/paper_benday_bluenoise.png",
       "sha256": "f085bdf08fa90e300776d68794c01a64242349233c20f1901212210744297459",
       "bytes": 947153
+    },
+    {
+      "path": "wildlife/wildlife_bobtail/albedo_pm.png",
+      "sha256": "d12bbf9fa4eec713764e0360c4d74932d26b3250d67f78d2fc91eef7082004cd",
+      "bytes": 523283
+    },
+    {
+      "path": "wildlife/wildlife_bobtail/depth.png",
+      "sha256": "6edb75769ec595a78f24c5daf4bc12287df96b988a4ac18bdb8ac88129e7541b",
+      "bytes": 685463
+    },
+    {
+      "path": "wildlife/wildlife_bobtail/ink_mask.png",
+      "sha256": "436bd5dbc90e9b92306db9cb0659eac5ec5c9c37b1febb08b4dc62e8562e08d5",
+      "bytes": 37931
+    },
+    {
+      "path": "wildlife/wildlife_bobtail/normal.png",
+      "sha256": "eb298645337fe7982c632cad246dbcbaac6c55d61a93980c57606a983972f9e1",
+      "bytes": 289074
+    },
+    {
+      "path": "wildlife/wildlife_bobtail/sdf.png",
+      "sha256": "0e0081fdffdc4fc8f08ad1731a3df19bfc6944d7f2b95cfc48acaee8caa9c9a1",
+      "bytes": 224717
+    },
+    {
+      "path": "wildlife/wildlife_cockatoo/albedo_pm.png",
+      "sha256": "24384a71e8f62a757e1eec63af59fa5e98a86fe4dbb39fa5eba68bb9e8573ab6",
+      "bytes": 596064
+    },
+    {
+      "path": "wildlife/wildlife_cockatoo/depth.png",
+      "sha256": "e93745741dd9ca512ed0e13de98b14943a16656a1f29e90c13fadda1cd901674",
+      "bytes": 934456
+    },
+    {
+      "path": "wildlife/wildlife_cockatoo/ink_mask.png",
+      "sha256": "9e019cc3547b60af0ba15787585cfbf0c194510c6a910df90234dc32535e86a0",
+      "bytes": 43054
+    },
+    {
+      "path": "wildlife/wildlife_cockatoo/normal.png",
+      "sha256": "603c6b5c494c0ba0d810b68afdfca005f1c5c63c2c485386c5d71f1fae1b577d",
+      "bytes": 381922
+    },
+    {
+      "path": "wildlife/wildlife_cockatoo/sdf.png",
+      "sha256": "f1450f54ac5098e3cd0935a231825a9347fea138ebab34573dd6fd4a5c0c077c",
+      "bytes": 398230
+    },
+    {
+      "path": "wildlife/wildlife_fairywren/albedo_pm.png",
+      "sha256": "67e409eca8f878f4ed13729e1d18fd9a77472d4b472ea317835f3dc32f7044d3",
+      "bytes": 643217
+    },
+    {
+      "path": "wildlife/wildlife_fairywren/depth.png",
+      "sha256": "4bd0ebf5a53a34aabe813783b6d9e51dd105d677c84fea79f890986943f046f3",
+      "bytes": 1007571
+    },
+    {
+      "path": "wildlife/wildlife_fairywren/ink_mask.png",
+      "sha256": "f43c0cd4d8d76a18fac8ee1f5de7cc37e64a7952a3b6b56ddbb542a6f16c6d20",
+      "bytes": 46294
+    },
+    {
+      "path": "wildlife/wildlife_fairywren/normal.png",
+      "sha256": "94ed05a730c6d9107ae58f62e5ca4683675b0ccf211aef3ad596b548e911da3e",
+      "bytes": 349966
+    },
+    {
+      "path": "wildlife/wildlife_fairywren/sdf.png",
+      "sha256": "b2cad4940deef8a26839199ce2bd6d0a1f3f630f5cfbfad73e35247624241250",
+      "bytes": 433430
+    },
+    {
+      "path": "wildlife/wildlife_frogmouth/albedo_pm.png",
+      "sha256": "be2f3c04595cfc8546bc55893c6ef90bd75461ced9e161a227718f497963eb33",
+      "bytes": 980211
+    },
+    {
+      "path": "wildlife/wildlife_frogmouth/depth.png",
+      "sha256": "931b267631b2eb307a3bfa702af6655cd1d4c2bc086b7ee2727dceece750afa5",
+      "bytes": 938748
+    },
+    {
+      "path": "wildlife/wildlife_frogmouth/ink_mask.png",
+      "sha256": "fd0e9cb88f23b44f99cb51dad3e11aa84a9dcd979d84528ebd265b8cce6c757c",
+      "bytes": 65618
+    },
+    {
+      "path": "wildlife/wildlife_frogmouth/normal.png",
+      "sha256": "c00325cc14a519fd62fe1eed951474366ce3974eeddc6f4732fa81e79d2182d6",
+      "bytes": 320846
+    },
+    {
+      "path": "wildlife/wildlife_frogmouth/sdf.png",
+      "sha256": "e06de0b318896afa21624a36ad361efcbff929988642c61f149bfe6ffd6ff10b",
+      "bytes": 313095
+    },
+    {
+      "path": "wildlife/wildlife_meta.json",
+      "sha256": "e9f59a4532860ade7cacaf1c397308491b8ef6e9085b85833d047f16b0cf6cbb",
+      "bytes": 1066
+    },
+    {
+      "path": "wildlife/wildlife_moths/albedo_pm.png",
+      "sha256": "500d60846a1a2456835fecd7ffce2f1b0e4fa38966223c4039b5393567cbef33",
+      "bytes": 706657
+    },
+    {
+      "path": "wildlife/wildlife_moths/depth.png",
+      "sha256": "732a273e2c4364742284d8e320482b8c602b1492b079c94a1c00cb94a4514b10",
+      "bytes": 999467
+    },
+    {
+      "path": "wildlife/wildlife_moths/ink_mask.png",
+      "sha256": "8199aa685a460cfade29e4de067ba62dbdf501162a63a958e5528aa49f786e69",
+      "bytes": 46394
+    },
+    {
+      "path": "wildlife/wildlife_moths/normal.png",
+      "sha256": "cf52012512275e5aba2a12931563d17a6139e1dc27d6c1df36aa07348644871e",
+      "bytes": 352296
+    },
+    {
+      "path": "wildlife/wildlife_moths/sdf.png",
+      "sha256": "436099d43a61f1e6c71d4d68a8c9d096e54341651c6151099b05a2c79cef6c41",
+      "bytes": 381703
+    },
+    {
+      "path": "wildlife/wildlife_roo/albedo_pm.png",
+      "sha256": "088dcc6c8f319fdf929c93155dee8a344bcb0a7cd20adcec0fa8f1c22f7ff692",
+      "bytes": 492771
+    },
+    {
+      "path": "wildlife/wildlife_roo/depth.png",
+      "sha256": "347771202100ac20d194b19c2011b8113ee45b35e4de51b78e3daeea9e06340b",
+      "bytes": 865759
+    },
+    {
+      "path": "wildlife/wildlife_roo/ink_mask.png",
+      "sha256": "08e0897e7e936a1221c128da4bc7e9177c4568968af410a92886fec807881638",
+      "bytes": 33434
+    },
+    {
+      "path": "wildlife/wildlife_roo/normal.png",
+      "sha256": "f6a8045b623fc79252486f1ea7aa04b37b2b1fd301cb17908459f20371944f48",
+      "bytes": 345616
+    },
+    {
+      "path": "wildlife/wildlife_roo/sdf.png",
+      "sha256": "aaa59f77f090dd8693d8cbc676e766d0d01ce3d7339e6e753d292f693911b1d2",
+      "bytes": 380998
+    },
+    {
+      "path": "wildlife/wildlife_sugarglider/albedo_pm.png",
+      "sha256": "ba9a453cb84876313acf8a29410dba6c9304a059c3d86cfcacae94c1db153a94",
+      "bytes": 617792
+    },
+    {
+      "path": "wildlife/wildlife_sugarglider/depth.png",
+      "sha256": "5eac601b615015ec0771ea35aa2395e7462afe5e173bb3ac05b8bd1046761b8d",
+      "bytes": 1008372
+    },
+    {
+      "path": "wildlife/wildlife_sugarglider/ink_mask.png",
+      "sha256": "e15987826ace394f6d82a9c9f834832510ee4c212e62e6ce6facd68a4e709bed",
+      "bytes": 37345
+    },
+    {
+      "path": "wildlife/wildlife_sugarglider/normal.png",
+      "sha256": "18d5e43a8f8ab32a6d5c561d9ef37cbab30826966679ee8eab0055c0c2bf07ac",
+      "bytes": 359245
+    },
+    {
+      "path": "wildlife/wildlife_sugarglider/sdf.png",
+      "sha256": "38eeb8d14fe3ca2389faed1763e940effba7c8b9b7254a5ac5150e05483d50af",
+      "bytes": 349719
     }
   ]
 }

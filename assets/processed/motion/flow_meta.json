@@ -1,8 +1,14 @@
 {
-  "max_disp_px": 95,
+  "max_disp_px": 914,
   "files": [
     "magpie_idle_slouch_to_magpie_exhale.png",
-    "magpie_exhale_to_magpie_idle_slouch.png"
+    "magpie_exhale_to_magpie_idle_slouch.png",
+    "magpie_idle_slouch_to_magpie_head_nod_down.png",
+    "magpie_head_nod_down_to_magpie_idle_slouch.png",
+    "magpie_idle_slouch_to_magpie_rip_inhale.png",
+    "magpie_rip_inhale_to_magpie_idle_slouch.png",
+    "magpie_idle_slouch_to_magpie_blink.png",
+    "magpie_blink_to_magpie_idle_slouch.png"
   ],
   "size": [
     3840,

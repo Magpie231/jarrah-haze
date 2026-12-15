@@ -1,0 +1,24 @@
+{
+  "grid": [
+    480,
+    270
+  ],
+  "dt_ref": 0.008333333333333333,
+  "viscosity": 0.012,
+  "vorticity_eps": 1.6,
+  "buoyancy_y": 1.5,
+  "velocity_dissipation": 0.35,
+  "density_dissipation": 0.22,
+  "speaker_impulse_gain": 1.0,
+  "window_drag_gain": 1.0,
+  "beak_exhale_gain": 1.0,
+  "jacobi_iters": 20,
+  "validation": {
+    "steps": 1000,
+    "finite": true,
+    "speed_below_cells_s": 480,
+    "density_below": 10,
+    "divergence_max": 5.551115123125783e-17,
+    "seam_error": 0.0
+  }
+}

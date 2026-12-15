@@ -1,0 +1,12 @@
+{
+  "max_disp_px": 95,
+  "files": [
+    "magpie_idle_slouch_to_magpie_exhale.png",
+    "magpie_exhale_to_magpie_idle_slouch.png"
+  ],
+  "size": [
+    3840,
+    2160
+  ],
+  "decode": "(RG16 - 32768) * max_disp_px / 32767, x right, y down; B unused"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "bg_scarp_ridge",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 206373,
+    "max_ink_gradient_residual": 0.0007478711195290089
+  },
+  {
+    "name": "couch_speakers",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 264659,
+    "max_ink_gradient_residual": 0.002184677869081497
+  },
+  {
+    "name": "fg_gum_leaves",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 190694,
+    "max_ink_gradient_residual": 0.0017119897529482841
+  },
+  {
+    "name": "ground_laterite_balga",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 360936,
+    "max_ink_gradient_residual": 0.00039479765109717846
+  },
+  {
+    "name": "magpie_exhale",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 263071,
+    "max_ink_gradient_residual": 0.006468832492828369
+  },
+  {
+    "name": "magpie_idle_slouch",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 263041,
+    "max_ink_gradient_residual": 0.006708573549985886
+  },
+  {
+    "name": "mid_jarrah_clearing",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 723317,
+    "max_ink_gradient_residual": 0.0021752584725618362
+  },
+  {
+    "name": "sesh_table",
+    "size": [
+      3840,
+      2160
+    ],
+    "ink_pixels": 192358,
+    "max_ink_gradient_residual": 0.004098670557141304
+  }
+]

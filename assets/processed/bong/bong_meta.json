@@ -1,0 +1,33 @@
+{
+  "bbox_uvwh": [
+    0.642,
+    0.562,
+    0.072,
+    0.244
+  ],
+  "base_center_uv": [
+    0.68,
+    0.785
+  ],
+  "waterline_v": 0.742,
+  "mouthpiece_uv": [
+    0.68,
+    0.57
+  ],
+  "ember_point_uv": [
+    0.6515,
+    0.692
+  ],
+  "ember_light_radius_u": 0.26,
+  "size": [
+    552,
+    1054
+  ],
+  "ink": "black on white",
+  "bubbles": {
+    "cols": 4,
+    "rows": 4,
+    "fps": 12,
+    "alpha": "straight"
+  }
+}

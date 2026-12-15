@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "contract_sha256": "06a11d3ab8622533917643070a8f4cc3da7cd5dc68632fe3f3d1e4c5264067bd",
+  "files": [
+    {
+      "path": "bong/bong_albedo_pm.png",
+      "sha256": "980600ea9329176a4a8cd1b94c67dce7437d77e75e81aa7412a637d6f26267b2",
+      "bytes": 129632
+    },
+    {
+      "path": "bong/bong_bubbles_atlas.png",
+      "sha256": "316f50e7ca8850392f4cb93c3bf77db126fc013621f84880df4336a88dcb3177",
+      "bytes": 354197
+    },
+    {
+      "path": "bong/bong_ink.png",
+      "sha256": "76fd7f13e86e6fd5f65626e0989a882be78cef291faf85db9379b5f7639f45a9",
+      "bytes": 54455
+    },
+    {
+      "path": "bong/bong_masks.png",
+      "sha256": "3069c11fc543ac35f83c20635aabe8bc677e9d1717ab91bb459f50d3d90c11e1",
+      "bytes": 93384
+    },
+    {
+      "path": "bong/bong_meta.json",
+      "sha256": "4bee3f457abea094c729457a43881c3a6dac65fd0035394e414ec8e5f65ec122",
+      "bytes": 416
+    },
+    {
+      "path": "bong/bong_refract_normal.png",
+      "sha256": "c445200a87fe34186ac3552c07ad90d07bd5028c74b7c6d8c5e2e36c9eea36c5",
+      "bytes": 213245
+    },
+    {
+      "path": "fluid/curl_noise_256.png",
+      "sha256": "ce2ca260a70ce8ac0a0b14821644aec7e36b69dd66c11a7c3a510bb5d480e99b",
+      "bytes": 222274
+    },
+    {
+      "path": "fluid/fluid_calibration.json",
+      "sha256": "12ed8ce834065d61046af2262d6f5a598163ac1d73f4527c4376db14ac1f00c4",
+      "bytes": 494
+    },
+    {
+      "path": "gobos/canopy_gobo_atlas.png",
+      "sha256": "a6a826fd65f2401b8aaef1f15c611cdb35782e41b6d69b439f332e399eb37fb7",
+      "bytes": 421137
+    },
+    {
+      "path": "gobos/gobo_meta.json",
+      "sha256": "0c299dccab7bf4c7e96ea1b78488d6b582e17aeb7e9555ce112b91a57a30f37e",
+      "bytes": 98
+    },
+    {
+      "path": "luts/solar_params_24h.json",
+      "sha256": "aaa57b4dc3b5d777c34dcf39797655ac31e7b968cb070aadd10ce0e3605d8d26",
+      "bytes": 24185
+    },
+    {
+      "path": "luts/sw_wa_solar_lut_24h.png",
+      "sha256": "6480ec9756f84a81ae7a436d19dd909e234317e74c7d9fe60dc3b5535b1d218c",
+      "bytes": 36400
+    },
+    {
+      "path": "motion/flow_meta.json",
+      "sha256": "a89a56425fe919acb253bcedf5f5a0a624f044de70593bd8b19479352633c8c3",
+      "bytes": 250
+    },
+    {
+      "path": "motion/magpie_exhale_to_magpie_idle_slouch.png",
+      "sha256": "86f6095c2c3f4db4f2bb6bdaf1526b2bffec763093f5ef3600e43d5d5905a858",
+      "bytes": 3644671
+    },
+    {
+      "path": "motion/magpie_idle_slouch_to_magpie_exhale.png",
+      "sha256": "38c18287c7f89307dfe3551bedff4884accc2c963af82187f7a032cf9605af60",
+      "bytes": 3827846
+    },
+    {
+      "path": "plates/bg_scarp_ridge/albedo_pm.png",
+      "sha256": "623a8f46261dc03ecd1282d55c7b770d0727c59f52d8a5333cac67c5acb86ea8",
+      "bytes": 3026995
+    },
+    {
+      "path": "plates/bg_scarp_ridge/depth.png",
+      "sha256": "9c66e397c6967f4b2e29a1c241b56e94e8fbae9750b56efcd1e8e948cab81406",
+      "bytes": 2340036
+    },
+    {
+      "path": "plates/bg_scarp_ridge/ink_mask.png",
+      "sha256": "1fa42b23bf93f62be93430d55a6e4e1e7677bdb69d7feb96e666e917fd257e72",
+      "bytes": 728966
+    },
+    {
+      "path": "plates/bg_scarp_ridge/normal.png",
+      "sha256": "3302b90c52d3f8536d877d4ff5fc6cf6f38cc13b967072eb40c5485aec84187c",
+      "bytes": 248596
+    },
+    {
+      "path": "plates/bg_scarp_ridge/sdf.png",
+      "sha256": "5c110d97a0ab26fa3f0016ceb6f405388488fdeccf851144e6b7d202bd4a22b5",
+      "bytes": 206247
+    },
+    {
+      "path": "plates/couch_speakers/albedo_pm.png",
+      "sha256": "c50387866b762552f632bd9213bd2b509215f9932a9145b183122adc9d7db05f",
+      "bytes": 3520169
+    },
+    {
+      "path": "plates/couch_speakers/depth.png",
+      "sha256": "e85c2f9d6a3ffa52b7452bcbfbe9dc634ac92433534bce5f41498fd499fb39e7",
+      "bytes": 3458366
+    },
+    {
+      "path": "plates/couch_speakers/ink_mask.png",
+      "sha256": "872714110862d6238b3179c6d7b5038d5bfd9a2dc1a6e9cc6a33180cc99ab884",
+      "bytes": 631553
+    },
+    {
+      "path": "plates/couch_speakers/normal.png",
+      "sha256": "873ac9d0d59db4521f77d44675ea6839d2074c01b800532d3a2d5efbcdf7950c",
+      "bytes": 333766
+    },
+    {
+      "path": "plates/couch_speakers/sdf.png",
+      "sha256": "3f2332d8b519744188c4e0e56a0796e1e9864f045c8d04612d6625e4164a567d",
+      "bytes": 694231
+    },
+    {
+      "path": "plates/fg_gum_leaves/albedo_pm.png",
+      "sha256": "94758dba376dd4f61c53bba8b7a63548578ad759908c811c686b9cee423302eb",
+      "bytes": 1980351
+    },
+    {
+      "path": "plates/fg_gum_leaves/depth.png",
+      "sha256": "d9bafdbb9f3a862547ea7823832480bd3034e21451babea376c558b61b152c71",
+      "bytes": 3264059
+    },
+    {
+      "path": "plates/fg_gum_leaves/ink_mask.png",
+      "sha256": "31dea0f35cf89f933e5630bcbd10edf3482f3236d1a169dceaaf1f91f557e929",
+      "bytes": 641004
+    },
+    {
+      "path": "plates/fg_gum_leaves/normal.png",
+      "sha256": "756a8e811f39e332f6758a37e06c579358feac9f14d0499ae785c5811944da7a",
+      "bytes": 374821
+    },
+    {
+      "path": "plates/fg_gum_leaves/sdf.png",
+      "sha256": "c4dcac7afbd41bfe52bdde916196e56fac0891c9b8638a2f7f2039f557f5845f",
+      "bytes": 1128212
+    },
+    {
+      "path": "plates/geometry_qa.json",
+      "sha256": "b4805b669c9eb35b5fadfa89ad84eb452ef65c7708782dec7f3423effdad4fdc",
+      "bytes": 1322
+    },
+    {
+      "path": "plates/ground_laterite_balga/albedo_pm.png",
+      "sha256": "05d0115258f61b2eac6df073857eb1ed2f3bf20f84a7aaded3456cf129be901c",
+      "bytes": 5582757
+    },
+    {
+      "path": "plates/ground_laterite_balga/depth.png",
+      "sha256": "d68954cf4c38505014d50f4b1802675e4eeb925923df7de0c737558517dfefba",
+      "bytes": 1828355
+    },
+    {
+      "path": "plates/ground_laterite_balga/ink_mask.png",
+      "sha256": "839b90d9f2fa12a3c907f5ed24f6872ebbe89ee851f9fcf59e9a4a19822d270c",
+      "bytes": 1002001
+    },
+    {
+      "path": "plates/ground_laterite_balga/normal.png",
+      "sha256": "75aacab76e45943300e1b53c6f055fafcccb1be168099ddd3912466a4d80af71",
+      "bytes": 95878
+    },
+    {
+      "path": "plates/ground_laterite_balga/sdf.png",
+      "sha256": "134768785787be047f07fa4c53abde51ebcb2700768ee7a85d62d8289b981e52",
+      "bytes": 470218
+    },
+    {
+      "path": "plates/magpie_exhale/albedo_pm.png",
+      "sha256": "a9eb86ca9c6e222e97ec62c209a29c1908e6be08b091f48952a3aab11de00d35",
+      "bytes": 1198407
+    },
+    {
+      "path": "plates/magpie_exhale/depth.png",
+      "sha256": "793d5411d0f9fe0845bdf5093e9beca4aebf9604a3f78189ee4b6495196268af",
+      "bytes": 3931656
+    },
+    {
+      "path": "plates/magpie_exhale/ink_mask.png",
+      "sha256": "c084de819fe116d909c52395bd08dff3bc1e5ad0bb7b149fafe2cb9006782de2",
+      "bytes": 466940
+    },
+    {
+      "path": "plates/magpie_exhale/normal.png",
+      "sha256": "b0a2a6b6d25e636f61bf8ec19842e028cb79da0952036f4967fc32a26699c29f",
+      "bytes": 475236
+    },
+    {
+      "path": "plates/magpie_exhale/sdf.png",
+      "sha256": "11efe020c8cb8e9853bd891290df22269c4b6e1d44fd544027558526beacd99c",
+      "bytes": 750477
+    },
+    {
+      "path": "plates/magpie_idle_slouch/albedo_pm.png",
+      "sha256": "b2c12b57e4e7fcdb235b6d3bddce21ce31987f2de82b06781481b6a2c1235b6b",
+      "bytes": 1185203
+    },
+    {
+      "path": "plates/magpie_idle_slouch/depth.png",
+      "sha256": "b0fe2377641ff8ee438689731cb883177c2fadc06c101115b80d11e75de53798",
+      "bytes": 4022287
+    },
+    {
+      "path": "plates/magpie_idle_slouch/ink_mask.png",
+      "sha256": "d50844f155e8a4b4bb07d452ca33f10e2abffd96fb0b29eff6ec2925dd2f445f",
+      "bytes": 457955
+    },
+    {
+      "path": "plates/magpie_idle_slouch/normal.png",
+      "sha256": "326a9bdf5f47841ad3bef25bae2715ca0963c56d31bcc6ea8083328c331ac823",
+      "bytes": 456201
+    },
+    {
+      "path": "plates/magpie_idle_slouch/sdf.png",
+      "sha256": "e4a2e2bf4755c5c1b6051d6c3e7e06a49d4d34c6366a7da04664023e1df8e924",
+      "bytes": 760110
+    },
+    {
+      "path": "plates/mid_jarrah_clearing/albedo_pm.png",
+      "sha256": "e9c644e4e36eed01cb00f3446087867aa205849293c3490fabe5e6947cf30b76",
+      "bytes": 5982069
+    },
+    {
+      "path": "plates/mid_jarrah_clearing/depth.png",
+      "sha256": "fef8eae6d7872d1462272980e110f47aee86f91f931cdd178c4361b364f9920d",
+      "bytes": 4355694
+    },
+    {
+      "path": "plates/mid_jarrah_clearing/ink_mask.png",
+      "sha256": "c10eb2c7b84c9d90bdff17de3835af8ad2e33d2de196f0db3d8346156d3bb00d",
+      "bytes": 1834584
+    },
+    {
+      "path": "plates/mid_jarrah_clearing/normal.png",
+      "sha256": "86c6ecbd4b0cd0105e0f6242ac69dfe4f76e5dde6360fa9d2bcf6ea63e430fb2",
+      "bytes": 602126
+    },
+    {
+      "path": "plates/mid_jarrah_clearing/sdf.png",
+      "sha256": "bd8b93fd58cdf95e98ba094ba8f9dfb0ac6ce4093ad4a90c03b27eda35a8e6ec",
+      "bytes": 2036148
+    },
+    {
+      "path": "plates/sesh_table/albedo_pm.png",
+      "sha256": "58974a3ceead8264f7a81c1c9bdf25e85ac86cd8f0d59c40b1535c672e36ac34",
+      "bytes": 1184358
+    },
+    {
+      "path": "plates/sesh_table/depth.png",
+      "sha256": "b3eee5ca07fdca0bf9792992ed7f46c80ebfbaa4bf23820c4b5d3d65c7075de4",
+      "bytes": 2738819
+    },
+    {
+      "path": "plates/sesh_table/ink_mask.png",
+      "sha256": "8665f162fb2af238101c0a2d73e7329e2189b2767524162beab6391a2da95b39",
+      "bytes": 366825
+    },
+    {
+      "path": "plates/sesh_table/normal.png",
+      "sha256": "9101354b593486684247380a0d44a45c73721cf4b92a51a70561d42609a34a38",
+      "bytes": 203973
+    },
+    {
+      "path": "plates/sesh_table/sdf.png",
+      "sha256": "17aaeb5213a6d1c2c10c0a3021eedd50a51b00da45e1d3e65b688f701365d9b8",
+      "bytes": 437744
+    },
+    {
+      "path": "speakers/speaker_excursion_map.png",
+      "sha256": "dc70f7564059c418db114024a17ee69b545b0a8f60e9bfd4e7beb81e40aaa34b",
+      "bytes": 126682
+    },
+    {
+      "path": "speakers/speakers_meta.json",
+      "sha256": "55c6c45917c87a2512cd2fb72dd6b22f369d6171d090699ebde197cb782ee325",
+      "bytes": 499
+    },
+    {
+      "path": "tams/tam_L0.png",
+      "sha256": "5d53aea786cd6118942ad5e42bc661e7c180080ad2ba264465afc963975de328",
+      "bytes": 34690
+    },
+    {
+      "path": "tams/tam_L1.png",
+      "sha256": "ce29b8056c4f66a66ae449b3f874ca535ee7fbf250db6c4ba107c70602deaa3b",
+      "bytes": 82139
+    },
+    {
+      "path": "tams/tam_L2.png",
+      "sha256": "30f909dacf33621c374fc08f2466d5cd456c2befaf9d325b4f9a4d90b6a7964d",
+      "bytes": 138997
+    },
+    {
+      "path": "tams/tam_L3.png",
+      "sha256": "8ccf0b85acd18d3cf54c37db03e3d9faf65c11cad29b6e9d68d648905d5bea48",
+      "bytes": 185287
+    },
+    {
+      "path": "tams/tam_L4.png",
+      "sha256": "da4f5c70008445e1bc5f67a615e20354c1f6f9b0e330d8fea06191b37d5ca1e3",
+      "bytes": 192788
+    },
+    {
+      "path": "tams/tam_L5.png",
+      "sha256": "24664496c52aae1ed921bdd45759720babfd0348f4b3da3ef4ee2c0b9e9a9756",
+      "bytes": 189785
+    },
+    {
+      "path": "tams/tam_pack_0123.png",
+      "sha256": "b480be35c91d01d8d4e8d92f1b0d926c6fac7619eeecd397d7cfb40eff1e7baf",
+      "bytes": 390122
+    },
+    {
+      "path": "tams/tam_pack_45.png",
+      "sha256": "4fd8ca5b676ed5fb0e156ae106e16b139ae04f058c77ad7e936b5642807e0199",
+      "bytes": 717874
+    },
+    {
+      "path": "textures/paper_benday_bluenoise.png",
+      "sha256": "f085bdf08fa90e300776d68794c01a64242349233c20f1901212210744297459",
+      "bytes": 947153
+    }
+  ]
+}

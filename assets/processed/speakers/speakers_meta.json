@@ -1,0 +1,31 @@
+{
+  "size": [
+    3840,
+    2160
+  ],
+  "speakers": {
+    "left_armrest": {
+      "center_uv": [
+        0.302,
+        0.665
+      ],
+      "radius_u": 0.034,
+      "impulse_dir_xy": [
+        -0.342,
+        -0.9397
+      ]
+    },
+    "right_armrest": {
+      "center_uv": [
+        0.7635,
+        0.6115
+      ],
+      "radius_u": 0.0295,
+      "impulse_dir_xy": [
+        0.342,
+        -0.9397
+      ]
+    }
+  },
+  "channels": "RG radial (+Y down), B excursion, A 0/128/255 none/left/right"
+}

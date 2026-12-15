@@ -1,6 +1,6 @@
 # `jarrah-haze` — Shared Production Bible (`CONTRACT.md`)
 
-> **Status:** **Wave 1 Raw Art Locked** — Master Concept Key Art (`assets/raw/key_art_master_4k.png`) and all 8 core hero/environment plates delivered; §3 normalized `(u, v)` anchors **LOCKED**. Ready for Astra 6.3 (`ASTRA-001`) and Fable 5.2 (`FABLE-001`) production passes. Wave 2 (secondary magpie poses, side monitor plates, wildlife strips) pending Nano Banana quota reset.
+> **Status:** **Wave 1 Raw Art Locked / Wave 2 Assigned to Astra 6.3 (`ASTRA-002`)** — Master Concept Key Art (`assets/raw/key_art_master_4k.png`) and all 8 core hero/environment plates delivered; §3 normalized `(u, v)` anchors **LOCKED**. Wave 2 (secondary magpie poses, side monitor plates, wildlife strips) handed off to Astra 6.3 (`ASTRA-002`) during Nano Banana quota cooldown.
 > **Repository:** `Magpie231/jarrah-haze`
 > **Single Source of Truth:** Every generator (Gemini), offline tech-art script (Astra 6.3), and runtime system/shader (Fable 5.2) MUST conform strictly to the schemas, coordinate spaces, IPC wire formats, and ban list in this document. Any deviation requires updating `CONTRACT.md` first.
 
@@ -171,12 +171,12 @@ All raw plates are 8-bit or 16-bit sRGB PNGs on pure `#000000` matte (except `ke
 | `assets/raw/plates/magpie_idle_slouch.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Base slouched magpie body + idle head (`#000000` matte) |
 | `assets/raw/plates/magpie_exhale.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Pixel-registered lean-back smoke exhale pose, zero baked smoke (`#000000` matte) |
 | `assets/raw/plates/fg_gum_leaves.png` | `1344x756` -> `3840x2160` | **DELIVERED (Wave 1)** | Foreground hanging jarrah/marri gum-leaf framing clusters (`#000000` matte; Astra cleans slight pale wash on top border gaps) |
-| `assets/raw/plates/magpie_head_nod_down.png` | `1344x756` -> `3840x2160` | `PENDING_WAVE_2` | Modular head-nod extreme pose for optical-flow interpolation |
-| `assets/raw/plates/magpie_rip_inhale.png` | `1344x756` -> `3840x2160` | `PENDING_WAVE_2` | Lean-forward bong rip pose |
-| `assets/raw/plates/magpie_blink.png` | `1344x756` -> `3840x2160` | `PENDING_WAVE_2` | Closed/squinted eyelid overlay |
-| `assets/raw/plates/side_dp2_1080p.png` | `1920x1080` | `PENDING_WAVE_2` | Dark SW WA bush edge extension for `DP-2` |
-| `assets/raw/plates/side_hdmi_portrait.png` | `1080x1920` | `PENDING_WAVE_2` | Vertical dark SW WA jarrah trunk/foliage extension for `HDMI-A-1` |
-| `assets/raw/wildlife/wildlife_*.png` | Sprite sheets | `PENDING_WAVE_2` | Hand-inked strips (`roo`, `fairywren`, `cockatoo`, `bobtail`, `sugarglider`, `frogmouth`, `moths`) on `#000000` matte |
+| `assets/raw/plates/magpie_head_nod_down.png` | `1344x756` -> `3840x2160` | `ASSIGNED_ASTRA_002` | Modular head-nod extreme pose for optical-flow interpolation |
+| `assets/raw/plates/magpie_rip_inhale.png` | `1344x756` -> `3840x2160` | `ASSIGNED_ASTRA_002` | Lean-forward bong rip pose |
+| `assets/raw/plates/magpie_blink.png` | `1344x756` -> `3840x2160` | `ASSIGNED_ASTRA_002` | Closed/squinted eyelid overlay |
+| `assets/raw/plates/side_dp2_1080p.png` | `1920x1080` | `ASSIGNED_ASTRA_002` | Dark SW WA bush edge extension for `DP-2` |
+| `assets/raw/plates/side_hdmi_portrait.png` | `1080x1920` | `ASSIGNED_ASTRA_002` | Vertical dark SW WA jarrah trunk/foliage extension for `HDMI-A-1` |
+| `assets/raw/wildlife/wildlife_*.png` | Sprite sheets | `ASSIGNED_ASTRA_002` | Hand-inked strips (`roo`, `fairywren`, `cockatoo`, `bobtail`, `sugarglider`, `frogmouth`, `moths`) on `#000000` matte |
 
 ---
 
@@ -337,7 +337,7 @@ Must render headless deterministic native **`3840x2160` PNG** captures to `qa_ou
 ## 6. Milestone Sign-Off Checklist
 
 - [x] **M0 — Scaffold & Bible:** Repo created (`Magpie231/jarrah-haze`), `CONTRACT.md`, `AGENTS.md`, `orders/`, and standing prompts pushed.
-- [ ] **M1 — Key Art & Raw Plates (Gemini):** **Wave 1 DONE** (`key_art_master_4k.png` + all 8 core hero/environment plates delivered; §3 anchor table **LOCKED**). Wave 2 (secondary magpie poses, side extensions, wildlife strips) pending Nano Banana quota reset.
+- [ ] **M1 — Key Art & Raw Plates:** **Wave 1 DONE** (`key_art_master_4k.png` + all 8 core hero/environment plates delivered via Nano Banana; §3 anchor table **LOCKED**). Wave 2 (secondary magpie poses, side extensions, wildlife strips) assigned to Astra 6.3 (`ASTRA-002`).
 - [ ] **M2 — Offline Tech-Art & QA (Astra 6.3):** All ink-separated normals, padded premultiplied RGBA, SDFs, 6-level TAMs, Blender bong passes, 33.5°S solar LUTs, speaker maps, curl noise, fluid calibration, and multi-backdrop halo contact sheets verified.
 - [ ] **M3 — Runtime Compositor & Systems (Fable 5.2):** Plasma 6 `qsb` wallpaper, `DP-2`/`HDMI-A-1` extensions, KWin 6 NDJSON bridge, click-through `layer-shell` wisp overlay, Audacious-only FFT daemon, all 6 `snap-stage.sh` 4K captures passing, and `--rollback` tested.
 - [ ] **M4 — Live 120Hz Hardware Audit:** `wf-recorder` 120Hz capture on RX 7900 XT verifying `<= 4ms` GPU frame time, `0%` interior window text degradation, and live Audacious beat-sync.

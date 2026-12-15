@@ -6,6 +6,8 @@
 
 | Order ID | Agent | Status | Priority | Parallel Mode Allowed? | Updated (UTC) | Order File | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`ASTRA-003`** | `astra` | **`OPEN`** | `P0` | No (runs immediately) | `2026-12-15T18:28Z` | [`orders/astra/ASTRA-003.md`](astra/ASTRA-003.md) | **Bong AAA Comic Polish:** Replace flat 0° ORTHO bong with ~16–18° 3/4 perspective chunky borosilicate geometry (inner glass walls, submerged downstem, ice pinch, elliptical mouthpiece/base/meniscus), bold Mignola/Hewlett Freestyle ink weight, gouache glass highlights + base contact shadow, curved masks & `docs/qa/bong_polish_compare.png` |
+| **`FABLE-002`** | `fable` | **`OPEN`** | `P0` | Wait for `ASTRA-003` (`DONE`) | `2026-12-15T18:28Z` | [`orders/fable/FABLE-002.md`](fable/FABLE-002.md) | **Bong Shader Polish & 4K Re-Capture:** Eliminate rectangular cone-ember halo quad seam, composite bold unlit Freestyle ink & gouache glass highlights/contact shadow, integrate curved elliptical water/milk meniscus, re-run all 6 `tools/snap-stage.sh` 4K captures & `docs/qa/bong_runtime_compare.png` |
 
 ## Completed / Archived Orders
 

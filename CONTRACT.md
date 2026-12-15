@@ -1,6 +1,6 @@
 # `jarrah-haze` — Shared Production Bible (`CONTRACT.md`)
 
-> **Status:** **Wave 1 Raw Art Locked / Wave 2 Assigned to Astra 6.3 (`ASTRA-002`)** — Master Concept Key Art (`assets/raw/key_art_master_4k.png`) and all 8 core hero/environment plates delivered; §3 normalized `(u, v)` anchors **LOCKED**. Wave 2 (secondary magpie poses, side monitor plates, wildlife strips) handed off to Astra 6.3 (`ASTRA-002`) during Nano Banana quota cooldown.
+> **Status:** **M0–M3 Complete — Bong Polish Pass Active (`ASTRA-003` -> `FABLE-002`)** before M4 live 120Hz desktop install & `wf-recorder` audit.
 > **Repository:** `Magpie231/jarrah-haze`
 > **Single Source of Truth:** Every generator (Gemini), offline tech-art script (Astra 6.3), and runtime system/shader (Fable 5.2) MUST conform strictly to the schemas, coordinate spaces, IPC wire formats, and ban list in this document. Any deviation requires updating `CONTRACT.md` first.
 
@@ -58,8 +58,8 @@ All wildlife are authored as hand-inked sprite/plate loops (never procedural GLS
 | Output | Resolution & Refresh | Role | Runtime Workload |
 | :--- | :--- | :--- | :--- |
 | **`DP-1`** | `3840x2160` @ **120Hz HDR** (43" primary) | Hero Scene | Full multi-pass compositor, 2D Navier-Stokes smoke solver, glass bong refraction/bubbles/ember, embedded speakers, wildlife cameos, top click-through `layer-shell` wisp overlay. Target GPU frame time: **<= 4.0 ms** (120Hz headroom). |
-| **`DP-2`** | `1920x1080` @ landscape | Left/Right Bush Extension | Lightweight dark SW WA jarrah/balga edge plate synced to the exact same 24h solar LUT, ambient tint, and subtle canopy breeze. **Zero fluid solver or overlay overhead.** |
-| **`HDMI-A-1`** | `1080x1920` @ portrait | Vertical Bush Extension | Lightweight vertical dark SW WA jarrah trunk/canopy edge plate synced to the exact same 24h solar LUT and ambient tint. **Zero fluid solver or overlay overhead.** |
+| **`DP-2` / `HDMI-A-1` (landscape)** | `1920x1080` @ landscape | Left/Right Bush Extension | Lightweight dark SW WA jarrah/balga edge plate synced to the exact same 24h solar LUT, ambient tint, and subtle canopy breeze. **Zero fluid solver or overlay overhead.** *(Selected by resolution/orientation — physical target machine has `HDMI-A-1` landscape and `DP-2` portrait.)* |
+| **`HDMI-A-1` / `DP-2` (portrait)** | `1080x1920` @ portrait | Vertical Bush Extension | Lightweight vertical dark SW WA jarrah trunk/canopy edge plate synced to the exact same 24h solar LUT and ambient tint. **Zero fluid solver or overlay overhead.** *(Selected by resolution/orientation.)* |
 
 ---
 
@@ -327,7 +327,7 @@ Must render headless deterministic native **`3840x2160` PNG** captures to `qa_ou
 - `tools/install.sh`:
   - Checks dependencies (`qsb`, Qt6 QML, Plasma 6, KWin 6, PipeWire, Python/Rust/C++ build deps).
   - Backs up current Plasma desktop containment wallpaper config & KWin script state to `~/.local/state/jarrah-haze/backup.json` (only if no active backup exists, preserving original baseline across re-runs).
-  - Compiles shaders with `qsb`, installs wallpaper plugin to `~/.local/share/plasma/wallpapers/org.magpie231.jarrahhaze`, installs KWin 6 bridge script, installs & starts user `systemd` units (`jarrah-haze-audio.service`, `jarrah-haze-wisp-overlay.service`).
+  - Compiles shaders with `qsb`, installs wallpaper plugin to `~/.local/share/plasma/wallpapers/org.magpie231.jarrahhaze`, installs KWin 6 bridge script, installs & starts user `systemd` units (`jarrah-haze-kwin-relay.service`, `jarrah-haze-audio.service`, `jarrah-haze-wisp-overlay.service`).
   - Safe to run repeatedly (idempotent).
 - `tools/install.sh --rollback`:
   - Stops and disables user `systemd` units, unloads KWin 6 bridge script, restores baseline Plasma wallpaper (or `BreezeDark` fallback if backup missing), and leaves the desktop clean.
@@ -337,7 +337,7 @@ Must render headless deterministic native **`3840x2160` PNG** captures to `qa_ou
 ## 6. Milestone Sign-Off Checklist
 
 - [x] **M0 — Scaffold & Bible:** Repo created (`Magpie231/jarrah-haze`), `CONTRACT.md`, `AGENTS.md`, `orders/`, and standing prompts pushed.
-- [ ] **M1 — Key Art & Raw Plates:** **Wave 1 DONE** (`key_art_master_4k.png` + all 8 core hero/environment plates delivered via Nano Banana; §3 anchor table **LOCKED**). Wave 2 (secondary magpie poses, side extensions, wildlife strips) assigned to Astra 6.3 (`ASTRA-002`).
-- [ ] **M2 — Offline Tech-Art & QA (Astra 6.3):** All ink-separated normals, padded premultiplied RGBA, SDFs, 6-level TAMs, Blender bong passes, 33.5°S solar LUTs, speaker maps, curl noise, fluid calibration, and multi-backdrop halo contact sheets verified.
-- [ ] **M3 — Runtime Compositor & Systems (Fable 5.2):** Plasma 6 `qsb` wallpaper, `DP-2`/`HDMI-A-1` extensions, KWin 6 NDJSON bridge, click-through `layer-shell` wisp overlay, Audacious-only FFT daemon, all 6 `snap-stage.sh` 4K captures passing, and `--rollback` tested.
-- [ ] **M4 — Live 120Hz Hardware Audit:** `wf-recorder` 120Hz capture on RX 7900 XT verifying `<= 4ms` GPU frame time, `0%` interior window text degradation, and live Audacious beat-sync.
+- [x] **M1 — Key Art & Raw Plates:** Wave 1 (Nano Banana key art + 8 core plates, §3 anchors locked) and Wave 2 (`ASTRA-002` secondary magpie poses, side extensions, 7 wildlife strips) complete.
+- [x] **M2 — Offline Tech-Art & QA (Astra 6.3):** `ASTRA-001` & `ASTRA-002` verified (`134` manifest entries, halo/nesting/flow/fluid checks passing). Polish pass `ASTRA-003` active for 3/4-perspective comic glass bong upgrade.
+- [x] **M3 — Runtime Compositor & Systems (Fable 5.2):** `FABLE-001` verified (20/20 `qsb` shaders, `1.3–1.7 ms` 4K frame time, KWin bridge, click-through `layer-shell` overlay, Audacious-only FFT, all 6 `snap-stage.sh` 4K captures, `--rollback` verified). Polish pass `FABLE-002` queued behind `ASTRA-003`.
+- [ ] **M4 — Live 120Hz Hardware Audit:** Live `tools/install.sh` + `wf-recorder` 120Hz capture on RX 7900 XT verifying `<= 4ms` GPU frame time, `0%` interior window text degradation, fullscreen pause, and live Audacious beat-sync.

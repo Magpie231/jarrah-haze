@@ -2,9 +2,10 @@
   "schema_version": 1,
   "repo": "Magpie231/jarrah-haze",
   "contract_file": "CONTRACT.md",
-  "updated_at": "2026-12-15T18:18:36Z",
+  "updated_at": "2026-12-15T18:28:00Z",
   "wave_1_raw_art_delivered": true,
   "wave_2_assigned_to": "astra",
+  "wave_2_delivered": true,
   "anchors_locked": true,
   "orders": [
     {
@@ -51,6 +52,32 @@
       "summary": "v2: CONTRACT.md §3 anchors locked. Build Plasma 6 qsb compositor, 2D Navier-Stokes solver, KWin 6 NDJSON bridge, click-through layer-shell SDF wisp overlay, Audacious-only PipeWire FFT daemon, snap-stage.sh, and install.sh --rollback.",
       "completed_at": "2026-12-15T18:18:36Z",
       "commit_sha": "13fcf921884eca729022605be53c5d9e9d830077"
+    },
+    {
+      "order_id": "ASTRA-003",
+      "agent": "astra",
+      "status": "OPEN",
+      "priority": "P0",
+      "version": 1,
+      "updated_at": "2026-12-15T18:28:00Z",
+      "file": "orders/astra/ASTRA-003.md",
+      "depends_on": [],
+      "parallel_bringup_allowed": false,
+      "summary": "v1: Bong AAA comic polish — 16-18 deg 3/4 perspective chunky borosilicate Blender model (inner walls, submerged downstem, ice pinch, elliptical mouthpiece/base/meniscus), bold Mignola/Hewlett Freestyle ink weight, gouache glass highlights + base contact shadow, curved masks, and docs/qa/bong_polish_compare.png."
+    },
+    {
+      "order_id": "FABLE-002",
+      "agent": "fable",
+      "status": "OPEN",
+      "priority": "P0",
+      "version": 1,
+      "updated_at": "2026-12-15T18:28:00Z",
+      "file": "orders/fable/FABLE-002.md",
+      "depends_on": [
+        "ASTRA-003"
+      ],
+      "parallel_bringup_allowed": false,
+      "summary": "v1: Bong shader polish after ASTRA-003 — eliminate rectangular ember-halo quad seam, composite full-strength unlit Freestyle ink + gouache highlights/contact shadow, align curved water/milk meniscus, re-run all 6 tools/snap-stage.sh 4K captures, and generate docs/qa/bong_runtime_compare.png."
     }
   ]
 }
